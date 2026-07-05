@@ -1,0 +1,3161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>宝宝辅食管家 - Baby Food Manager</title>
+<!--
+============================================================
+  内置经典食谱清单（40道，覆盖6-24月龄）
+============================================================
+【6月+ 泥糊状】
+  1. 胡萝卜泥       🥕  6-8M   泥糊状
+  2. 南瓜泥         🎃  6-9M   泥糊状
+  3. 西兰花泥       🥦  6-9M   泥糊状  高铁
+  4. 土豆泥         🥔  6-9M   泥糊状
+  5. 苹果泥         🍎  6-8M   泥糊状
+  6. 香蕉牛油果泥   🥑  6-9M   泥糊状
+  7. 梨子泥         🍐  6-8M   泥糊状
+  8. 冬瓜泥         🫒  6-9M   泥糊状
+  9. 卷心菜泥       🥬  6-9M   泥糊状
+  10. 玉米糊        🌽  7-12M  泥糊状
+  11. 菠菜猪肝泥    🥬  7-12M  泥糊状  ★高铁★
+  12. 番茄鸡肉泥    🍅  7-12M  泥糊状
+  13. 山药红枣泥    🫘  7-12M  泥糊状
+  14. 牛肉土豆泥    🥩  7-12M  泥糊状  ★高铁★
+  15. 鸡肉玉米泥    🐔  7-12M  泥糊状
+【8月+ 碎末状】
+  16. 三文鱼南瓜糊  🐟  8-18M  碎末状
+  17. 蛋黄豆腐羹    🥚  8-18M  碎末状  ⚠含蛋
+  18. 鳕鱼西兰花泥  🐟  8-18M  碎末状
+  19. 紫薯山药泥    🍠  8-18M  碎末状
+  20. 番茄猪肝粥    🥣  8-18M  碎末状  ★高铁★
+  21. 番茄牛肉碎末  🥩  9-24M  碎末状  ★高铁★
+  22. 蔬菜鸡肉粥    🥣  9-24M  碎末状
+【10月+ 手指食物】
+  23. 红薯苹果软饼  🍠  10-24M 手指食物
+  24. 胡萝卜黄瓜条  🥕  10-24M 手指食物
+  25. 三文鱼蔬菜丸  🐟  11-24M 手指食物
+  26. 西兰花胡萝卜糕🥦  10-24M 手指食物 ⚠含蛋/麸质
+  27. 香蕉燕麦饼    🥞  10-24M 手指食物 ⚠含蛋
+【12月+ 小块状 / 手指食物】
+  28. 番茄鸡蛋面    🍜  12-99M 小块状  ⚠含蛋
+  29. 牛肉小馄饨    🥟  12-99M 小块状  ★高铁★
+  30. 奶酪西兰花饭团🧀  12-99M 手指食物 ⚠含奶
+  31. 冬瓜肉丸汤    🥣  12-99M 小块状
+  32. 鸡蛋时蔬炒饭  🍚  12-99M 小块状  ⚠含蛋
+  33. 土豆牛肉饼    🥩  12-99M 手指食物  ★高铁★
+  34. 鸡肉南瓜烩饭  🍚  14-99M 小块状
+  35. 蔬菜鸡蛋饼    🥞  14-99M 手指食物 ⚠含蛋
+  36. 彩蔬鳕鱼饼    🐟  14-99M 手指食物
+  37. 番茄牛肉意面  🍝  18-99M 小块状  ★高铁★
+  38. 鲜虾蔬菜蒸饺  🦐  18-99M 小块状
+  39. 番茄虾滑汤    🦐  18-99M 小块状
+  40. 香菇鸡肉面    🍜  18-99M 小块状
+
+⭐ 重要约束: 遵循《中国居民膳食指南（2022）》婴幼儿喂养准则
+   - 1岁内禁用蜂蜜
+   - 4岁内避免整颗坚果
+   - 避免高汞鱼类(鲨鱼、剑鱼、大耳马鲛、方头鱼)
+   - 所有烹饪时间确保食材熟透
+============================================================
+-->
+<style>
+/* =====================================
+   1. 全局重置 & 设计变量
+   ===================================== */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  :root {
+    --cream: #FFF3E0;
+    --cream-dark: #F5E6D3;
+    --coral: #FF8A80;
+    --coral-light: #FFB5AD;
+    --coral-dark: #E06050;
+    --brown: #4A3728;
+    --brown-light: #7A6758;
+    --brown-lighter: #A09080;
+    --green: #81C784;
+    --green-bg: #E8F5E9;
+    --orange: #FFB74D;
+    --orange-bg: #FFF3E0;
+    --red: #E57373;
+    --red-bg: #FFEBEE;
+    --white: #FFFFFF;
+    --shadow: 0 2px 12px rgba(74, 55, 40, 0.1);
+    --shadow-lg: 0 8px 30px rgba(74, 55, 40, 0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --max-width: 480px;
+    --tab-height: 68px;
+    --header-height: 56px;
+  }
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font);
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* =====================================
+     2. App 容器
+     ===================================== */
+  #app {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    background: var(--cream);
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: calc(var(--tab-height) + 16px);
+  }
+
+  /* =====================================
+     3. Toast 通知
+     ===================================== */
+  .toast-container {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: calc(100% - 32px);
+    max-width: calc(var(--max-width) - 32px);
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--brown);
+    color: var(--white);
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    animation: toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;
+    pointer-events: auto;
+    margin-bottom: 8px;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes toastOut {
+    from { opacity: 1; }
+    to { opacity: 0; transform: translateY(-10px); }
+  }
+
+  /* =====================================
+     4. 头部
+     ===================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+    padding: 16px 16px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--coral-light);
+  }
+  .app-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .app-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: 0.5px;
+  }
+  .app-title span {
+    color: var(--coral-dark);
+  }
+
+  /* =====================================
+     5. 标签栏导航
+     ===================================== */
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--max-width);
+    height: var(--tab-height);
+    background: var(--white);
+    box-shadow: 0 -2px 16px rgba(74, 55, 40, 0.08);
+    display: flex;
+    z-index: 200;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 138, 128, 0.15);
+  }
+  .tab-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: none;
+    border: none;
+    font-size: 0.65rem;
+    color: var(--brown-lighter);
+    cursor: pointer;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 4px 2px;
+    transition: all 0.25s ease;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab-btn .tab-icon {
+    font-size: 1.4rem;
+    transition: transform 0.2s ease;
+  }
+  .tab-btn:active .tab-icon {
+    transform: scale(0.85);
+  }
+  .tab-btn.active {
+    color: var(--coral-dark);
+  }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 3px;
+    background: var(--coral);
+    border-radius: 0 0 4px 4px;
+  }
+  .tab-btn.active .tab-icon {
+    transform: scale(1.1);
+  }
+
+  /* =====================================
+     6. 页面容器
+     ===================================== */
+  .page {
+    display: none;
+    padding: 16px;
+    animation: pageIn 0.3s ease;
+  }
+  .page.active {
+    display: block;
+  }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =====================================
+     7. 宝宝信息头部
+     ===================================== */
+  .baby-header {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .baby-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--coral-light), var(--coral));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+  .baby-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .baby-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .baby-age {
+    font-size: 0.85rem;
+    color: var(--brown-light);
+  }
+  .baby-age strong {
+    color: var(--coral-dark);
+    font-weight: 600;
+  }
+  .baby-switch-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    min-width: 48px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+    color: var(--brown-light);
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+  }
+  .baby-switch-btn:active {
+    background: var(--cream-dark);
+    transform: scale(0.9);
+  }
+  .baby-allergies {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .allergy-tag {
+    background: var(--red-bg);
+    color: var(--red);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* =====================================
+     8. 警示条（排敏中）
+     ===================================== */
+  .alert-bar {
+    background: var(--orange-bg);
+    border-left: 4px solid var(--orange);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: alertPulse 2s ease-in-out infinite;
+  }
+  .alert-bar .alert-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  @keyframes alertPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  /* =====================================
+     9. 筛选区域
+     ===================================== */
+  .filter-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-row:last-child {
+    margin-bottom: 0;
+  }
+  .filter-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brown-light);
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--cream);
+    border: 2px solid transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--brown);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 40px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .filter-chip:active {
+    transform: scale(0.95);
+  }
+  .filter-chip.selected {
+    background: var(--coral);
+    color: var(--white);
+    border-color: var(--coral-dark);
+  }
+  .filter-chip.allergen-exclude {
+    background: var(--red-bg);
+    color: var(--red);
+    border-color: transparent;
+  }
+  .filter-chip.allergen-exclude.selected {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+
+  /* 滑动条 */
+  .range-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--coral-light), var(--coral));
+    outline: none;
+    margin: 8px 0;
+  }
+  .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--coral);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .range-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--coral-dark);
+    text-align: right;
+    display: block;
+  }
+
+  /* 排序下拉 */
+  .sort-select {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--cream-dark);
+    background: var(--white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brown);
+    min-height: 40px;
+    cursor: pointer;
+    outline: none;
+    flex: 1;
+    min-width: 120px;
+    transition: border-color 0.2s;
+  }
+  .sort-select:focus {
+    border-color: var(--coral);
+  }
+
+  /* =====================================
+     10. 智能匹配输入
+     ===================================== */
+  .smart-match {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .smart-match h3 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+  .smart-match .input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .smart-match input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--cream-dark);
+    font-size: 0.9rem;
+    outline: none;
+    min-height: 48px;
+    transition: border-color 0.2s;
+    background: var(--cream);
+  }
+  .smart-match input:focus {
+    border-color: var(--coral);
+  }
+  .smart-match .match-btn {
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    min-height: 48px;
+    min-width: 48px;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+  }
+  .smart-match .match-btn:active {
+    transform: scale(0.95);
+  }
+  .match-results {
+    margin-top: 12px;
+  }
+  .match-result-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .match-result-item:last-child {
+    border-bottom: none;
+  }
+  .match-score {
+    background: var(--green-bg);
+    color: #2E7D32;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .match-missing {
+    color: var(--red);
+    font-size: 0.75rem;
+  }
+
+  /* =====================================
+     11. 屏蔽统计条
+     ===================================== */
+  .blocked-stats {
+    background: var(--red-bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    color: var(--red);
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  /* =====================================
+     12. 食谱卡片网格
+     ===================================== */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .recipe-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 48px;
+  }
+  .recipe-card:active {
+    transform: scale(0.96);
+  }
+  .recipe-card.locked {
+    opacity: 0.5;
+    filter: grayscale(0.5);
+  }
+  .recipe-card.locked::after {
+    content: '🔒';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 1rem;
+  }
+  .recipe-card .card-emoji {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .recipe-card .card-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .recipe-card .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .recipe-card .card-tag {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--brown-light);
+    font-weight: 500;
+  }
+  .recipe-card .card-tag.highlight {
+    background: var(--coral);
+    color: var(--white);
+  }
+  .recipe-card .card-allergen {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    line-height: 1.2;
+  }
+
+  /* =====================================
+     13. 排行榜
+     ===================================== */
+  .ranking-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .ranking-section h3 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+  .ranking-section h3 .trophy {
+    color: var(--orange);
+  }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .rank-item:last-child {
+    border-bottom: none;
+  }
+  .rank-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rank-num.gold { background: #FFF8E1; color: #F9A825; }
+  .rank-num.silver { background: #F5F5F5; color: #757575; }
+  .rank-num.bronze { background: #FFF3E0; color: #E65100; }
+  .rank-item .rank-emoji { font-size: 1.4rem; }
+  .rank-item .rank-name { flex: 1; font-weight: 500; font-size: 0.85rem; }
+  .rank-item .rank-count { font-size: 0.75rem; color: var(--coral-dark); font-weight: 600; }
+
+  /* =====================================
+     14. 营养日报仪表盘
+     ===================================== */
+  .nutrition-dashboard {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .nutrition-dashboard h3 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+  .nutrition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .nutrition-item {
+    text-align: center;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+  }
+  .nutrition-item .nutri-label {
+    font-size: 0.7rem;
+    color: var(--brown-light);
+    margin-bottom: 4px;
+  }
+  .nutrition-item .nutri-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .nutrition-item .nutri-target {
+    font-size: 0.7rem;
+    color: var(--brown-lighter);
+    margin-top: 2px;
+  }
+  .nutrition-item .nutri-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .nutri-status.good { color: #2E7D32; }
+  .nutri-status.warn { color: var(--orange); }
+  .nutri-status.bad { color: var(--red); }
+
+  /* 仪表盘圆形进度 */
+  .gauge {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: conic-gradient(var(--coral) var(--pct, 0%), var(--cream-dark) var(--pct, 0%));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    position: relative;
+  }
+  .gauge-inner {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brown);
+  }
+
+  /* =====================================
+     15. 喂食日志列表
+     ===================================== */
+  .log-section {
+    margin-bottom: 16px;
+  }
+  .log-section h3 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+  .log-date-group {
+    margin-bottom: 12px;
+  }
+  .log-date-header {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brown-light);
+    margin-bottom: 6px;
+    padding: 4px 0;
+  }
+  .log-entry {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .log-entry .log-emoji {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+  .log-entry .log-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .log-entry .log-recipe-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .log-entry .log-meta {
+    font-size: 0.7rem;
+    color: var(--brown-light);
+  }
+  .log-entry .log-consumption {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .log-entry .log-reaction {
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .log-entry .log-new-food {
+    background: var(--green-bg);
+    color: #2E7D32;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* =====================================
+     16. 模态框
+     ===================================== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(74, 55, 40, 0.5);
+    z-index: 500;
+    justify-content: center;
+    align-items: flex-end;
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-overlay.open {
+    display: flex;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .modal-content {
+    background: var(--white);
+    border-radius: var(--radius) var(--radius) 0 0;
+    width: 100%;
+    max-width: var(--max-width);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    animation: slideUp 0.35s ease;
+    position: relative;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cream-dark);
+    margin: 0 auto 16px;
+  }
+  .modal-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .modal-close:active {
+    transform: scale(0.9);
+  }
+
+  /* 食谱详情 */
+  .recipe-detail-emoji {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .recipe-detail-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .detail-tags {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .detail-section-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brown-light);
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .detail-ingredient {
+    padding: 6px 0;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .detail-ingredient .allergen-warn {
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .detail-step {
+    padding: 8px 0;
+    font-size: 0.85rem;
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .detail-step .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--coral);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .detail-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .detail-actions button {
+    flex: 1;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    min-height: 48px;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .detail-actions button:active {
+    transform: scale(0.95);
+  }
+  .btn-primary {
+    background: var(--coral);
+    color: var(--white);
+  }
+  .btn-secondary {
+    background: var(--cream);
+    color: var(--brown);
+  }
+
+  /* =====================================
+     17. 喂食记录表单
+     ===================================== */
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brown-light);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .form-select, .form-input, .form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--cream-dark);
+    font-size: 0.9rem;
+    outline: none;
+    min-height: 48px;
+    background: var(--cream);
+    transition: border-color 0.2s;
+    font-family: var(--font);
+  }
+  /* 让日期选择器的整个区域可点击 */
+  input[type="date"] {
+    position: relative;
+    cursor: pointer;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .form-select:focus, .form-input:focus, .form-textarea:focus {
+    border-color: var(--coral);
+  }
+  .form-textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+  .form-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .form-radio-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: var(--cream);
+    border: 2px solid transparent;
+    font-size: 0.85rem;
+    cursor: pointer;
+    min-height: 40px;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .form-radio-btn.selected {
+    background: var(--coral);
+    color: var(--white);
+    border-color: var(--coral-dark);
+  }
+  .form-radio-btn:active {
+    transform: scale(0.95);
+  }
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 48px;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .form-submit:active {
+    transform: scale(0.97);
+  }
+
+  /* =====================================
+     18. 个人档案页
+     ===================================== */
+  .profile-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .profile-card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+  .profile-avatar-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .profile-avatar-selector .avatar-option {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .profile-avatar-selector .avatar-option:active {
+    transform: scale(0.9);
+  }
+  .profile-avatar-selector .avatar-option.selected {
+    border-color: var(--coral);
+    background: var(--coral-light);
+  }
+
+  /* =====================================
+     19. 空状态
+     ===================================== */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--brown-lighter);
+  }
+  .empty-state .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+  .empty-state .empty-text {
+    font-size: 0.9rem;
+  }
+
+  /* =====================================
+     20. 响应式微调
+     ===================================== */
+  @media (min-width: 480px) {
+    .recipe-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    #app {
+      border-left: 1px solid rgba(255, 138, 128, 0.1);
+      border-right: 1px solid rgba(255, 138, 128, 0.1);
+    }
+  }
+  @media (min-width: 768px) {
+    .recipe-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* =====================================
+     21. 滚动条美化
+     ===================================== */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--cream-dark);
+    border-radius: 2px;
+  }
+
+  /* =====================================
+     22. 工具类
+     ===================================== */
+  .hidden {
+    display: none !important;
+  }
+  .text-center {
+    text-align: center;
+  }
+  .mt-8 {
+    margin-top: 8px;
+  }
+  .mt-16 {
+    margin-top: 16px;
+  }
+  .mb-16 {
+    margin-bottom: 16px;
+  }
+  .gap-8 {
+    gap: 8px;
+  }
+  .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ========== Toast 容器 ========== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========== 应用头部 ========== -->
+  <header class="app-header">
+    <div class="app-header-top">
+      <div class="app-title">👶 宝宝<span>辅食</span>管家</div>
+      <div style="font-size:0.75rem;color:var(--brown-lighter);" id="headerDate"></div>
+    </div>
+  </header>
+
+  <!-- ========== 首页 ========== -->
+  <div class="page active" id="pageHome">
+    <!-- 宝宝信息头部 -->
+    <div class="baby-header" id="babyHeader">
+      <button class="baby-switch-btn" id="babyPrev" title="上一个宝宝">◀</button>
+      <div class="baby-avatar" id="babyAvatarDisplay">👶</div>
+      <div class="baby-info">
+        <div class="baby-name" id="babyNameDisplay">点击设置宝宝档案</div>
+        <div class="baby-age" id="babyAgeDisplay">👤 月龄: <strong>--</strong></div>
+        <div class="baby-allergies" id="babyAllergiesDisplay"></div>
+      </div>
+      <button class="baby-switch-btn" id="babyNext" title="下一个宝宝">▶</button>
+    </div>
+
+    <!-- 排敏警示条 -->
+    <div class="alert-bar hidden" id="alertBar">
+      <span class="alert-icon">⚠️</span>
+      <span id="alertBarText">【排敏中】暂缓引入新食材</span>
+    </div>
+
+    <!-- 筛选区 -->
+    <div class="filter-section" id="filterSection">
+      <div class="filter-row">
+        <span class="filter-label">🍽️ 质地</span>
+        <button class="filter-chip selected" data-filter="texture" data-value="smooth">泥糊状</button>
+        <button class="filter-chip selected" data-filter="texture" data-value="mashed">碎末状</button>
+        <button class="filter-chip selected" data-filter="texture" data-value="chunky">小块状</button>
+        <button class="filter-chip selected" data-filter="texture" data-value="finger">手指食物</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">⏱️ 最大烹饪时长 <span class="range-value" id="timeRangeLabel">60分钟</span></span>
+        <input type="range" class="range-slider" id="timeRange" min="5" max="60" value="60">
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">📊 排序</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="default">默认排序</option>
+          <option value="iron">铁含量 ↓</option>
+          <option value="calcium">钙含量 ↓</option>
+        </select>
+      </div>
+      <!-- 过敏原排除会自动渲染 -->
+      <div class="filter-row" id="allergenFilterRow">
+        <span class="filter-label">🚫 过敏原排除</span>
+        <!-- JS动态生成 -->
+      </div>
+    </div>
+
+    <!-- 屏蔽统计 -->
+    <div class="blocked-stats hidden" id="blockedStats"></div>
+
+    <!-- 智能匹配 -->
+    <div class="smart-match">
+      <h3>🔍 手边有什么？</h3>
+      <div class="input-row">
+        <input type="text" id="smartInput" placeholder="输入食材，用逗号分隔，如：土豆、三文鱼、西兰花" />
+        <button class="match-btn" id="smartMatchBtn">匹配</button>
+      </div>
+      <div class="match-results" id="matchResults"></div>
+    </div>
+
+    <!-- 食谱网格 -->
+    <div class="recipe-grid" id="recipeGrid"></div>
+
+    <!-- 排行榜 -->
+    <div class="ranking-section" id="rankingSection">
+      <h3><span class="trophy">🏆</span> 宝宝光盘 Top 5</h3>
+      <div id="rankingList"><div class="empty-state"><div class="empty-icon">📊</div><div class="empty-text">还没有记录，快喂宝宝吃饭吧！</div></div></div>
+    </div>
+  </div>
+
+  <!-- ========== 食谱库页 ========== -->
+  <div class="page" id="pageRecipes">
+    <div class="filter-section" style="margin-bottom:16px;">
+      <div class="filter-row">
+        <span class="filter-label">搜索食谱</span>
+        <input type="text" class="form-input" id="recipeSearch" placeholder="搜索菜名..." style="background:var(--cream);">
+      </div>
+    </div>
+    <button class="form-submit" id="addRecipeBtn" style="margin-bottom:12px;background:var(--green);">➕ 添加自创食谱</button>
+    <div class="recipe-grid" id="recipeGridAll"></div>
+  </div>
+
+  <!-- ========== 喂食日志页 ========== -->
+  <div class="page" id="pageLog">
+    <div class="log-section">
+      <h3>📋 喂食记录</h3>
+      <div id="logList"><div class="empty-state"><div class="empty-icon">📝</div><div class="empty-text">暂无喂食记录</div></div></div>
+    </div>
+    <div class="nutrition-dashboard" id="nutritionDashboard">
+      <h3>📊 今日营养日报</h3>
+      <div id="nutritionContent"><div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">今天还没有喂食记录哦</div></div></div>
+    </div>
+  </div>
+
+  <!-- ========== 我的档案页 ========== -->
+  <div class="page" id="pageProfile">
+    <!-- 宝宝列表 -->
+    <div class="profile-card">
+      <h3>👶 我的宝宝们</h3>
+      <div id="babyListContainer"></div>
+      <button class="btn-secondary" id="addNewBabyBtn" style="width:100%;padding:12px;border-radius:var(--radius-sm);border:2px dashed var(--coral-light);background:var(--cream);color:var(--coral-dark);font-weight:600;font-size:0.9rem;cursor:pointer;min-height:48px;margin-top:8px;transition:all 0.2s;">
+        ➕ 添加宝宝
+      </button>
+    </div>
+
+    <div class="profile-card">
+      <h3>👤 编辑档案</h3>
+      <div class="form-group">
+        <label class="form-label">头像</label>
+        <div class="profile-avatar-selector" id="avatarSelector">
+          <button class="avatar-option" data-avatar="👶">👶</button>
+          <button class="avatar-option" data-avatar="👧">👧</button>
+          <button class="avatar-option" data-avatar="👦">👦</button>
+          <button class="avatar-option" data-avatar="👼">👼</button>
+          <button class="avatar-option" data-avatar="🧒">🧒</button>
+          <button class="avatar-option" data-avatar="🐣">🐣</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">昵称</label>
+        <input type="text" class="form-input" id="profileName" placeholder="如：小宝" maxlength="10">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="profileBirthday" style="cursor:pointer;">出生日期</label>
+        <input type="date" class="form-input" id="profileBirthday">
+      </div>
+      <div class="form-group">
+        <label class="form-label">过敏源（可多选）</label>
+        <div class="form-radio-group" id="allergiesGroup">
+          <button class="form-radio-btn" data-value="鸡蛋">🥚 鸡蛋</button>
+          <button class="form-radio-btn" data-value="牛奶">🥛 牛奶</button>
+          <button class="form-radio-btn" data-value="大豆">🫘 大豆</button>
+          <button class="form-radio-btn" data-value="麸质">🌾 麸质</button>
+          <button class="form-radio-btn" data-value="海鲜">🦐 海鲜</button>
+          <button class="form-radio-btn" data-value="花生">🥜 花生</button>
+          <button class="form-radio-btn" data-value="坚果">🌰 坚果</button>
+          <button class="form-radio-btn" data-value="芝麻">⚫ 芝麻</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">喂养方式</label>
+        <div class="form-radio-group" id="feedingGroup">
+          <button class="form-radio-btn" data-value="纯母乳">🤱 纯母乳</button>
+          <button class="form-radio-btn" data-value="配方奶">🍼 配方奶</button>
+          <button class="form-radio-btn" data-value="混合">🔄 混合</button>
+        </div>
+      </div>
+      <button class="form-submit" id="saveProfileBtn">💾 保存档案</button>
+    </div>
+
+    <div class="profile-card">
+      <h3>📋 排敏解锁记录</h3>
+      <div id="safetyRecords"><div class="empty-state"><div class="empty-icon">✅</div><div class="empty-text">暂无解锁记录</div></div></div>
+    </div>
+
+    <div class="profile-card">
+      <h3>🗄️ 数据管理</h3>
+      <button class="btn-secondary" id="resetDataBtn" style="width:100%;padding:14px;border-radius:var(--radius-sm);border:2px solid var(--red);background:var(--red-bg);color:var(--red);font-weight:600;font-size:0.9rem;cursor:pointer;min-height:48px;transition:all 0.2s;">🗑️ 重置所有数据</button>
+      <p style="font-size:0.7rem;color:var(--brown-lighter);margin-top:6px;text-align:center;">此操作将清除所有本地数据，不可恢复</p>
+    </div>
+  </div>
+
+  <!-- ========== Tab 导航 ========== -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="pageHome">
+      <span class="tab-icon">🏠</span>
+      <span>首页</span>
+    </button>
+    <button class="tab-btn" data-tab="pageRecipes">
+      <span class="tab-icon">📖</span>
+      <span>食谱库</span>
+    </button>
+    <button class="tab-btn" data-tab="pageLog">
+      <span class="tab-icon">📋</span>
+      <span>喂食日志</span>
+    </button>
+    <button class="tab-btn" data-tab="pageProfile">
+      <span class="tab-icon">👤</span>
+      <span>我的档案</span>
+    </button>
+  </nav>
+
+  <!-- ========== 食谱详情模态框 ========== -->
+  <div class="modal-overlay" id="recipeDetailModal">
+    <div class="modal-content">
+      <div class="modal-handle"></div>
+      <button class="modal-close" id="recipeDetailClose">✕</button>
+      <div id="recipeDetailBody">
+        <div class="recipe-detail-emoji" id="detailEmoji">🥕</div>
+        <div class="recipe-detail-name" id="detailName">胡萝卜泥</div>
+        <div class="detail-tags" id="detailTags"></div>
+        <div id="detailNutrition"></div>
+        <div class="detail-section-title">🥬 食材</div>
+        <div id="detailIngredients"></div>
+        <div class="detail-section-title">👩‍🍳 步骤</div>
+        <div id="detailSteps"></div>
+        <div id="detailStorage" style="margin-top:12px;font-size:0.8rem;color:var(--brown-light);"></div>
+        <div class="detail-actions" style="flex-wrap:wrap;">
+          <button class="btn-primary" id="detailLogBtn" style="flex:2;">📝 记录喂食</button>
+          <button class="btn-secondary" id="detailDeleteBtn" style="flex:1;background:var(--red-bg);color:var(--red);">🗑️</button>
+          <button class="btn-secondary" id="detailCloseBtn" style="flex:1;">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 记录喂食模态框 ========== -->
+  <div class="modal-overlay" id="logModal">
+    <div class="modal-content">
+      <div class="modal-handle"></div>
+      <button class="modal-close" id="logModalClose">✕</button>
+      <div class="modal-title">📝 记录喂食</div>
+      <form id="logForm">
+        <div class="form-group">
+          <label class="form-label">食谱</label>
+          <select class="form-select" id="logRecipeSelect"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">餐次</label>
+          <div class="form-radio-group" id="logMealTime">
+            <button type="button" class="form-radio-btn selected" data-value="早餐">🌅 早餐</button>
+            <button type="button" class="form-radio-btn" data-value="午餐">☀️ 午餐</button>
+            <button type="button" class="form-radio-btn" data-value="晚餐">🌆 晚餐</button>
+            <button type="button" class="form-radio-btn" data-value="加餐">🍪 加餐</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">进食量</label>
+          <div class="form-radio-group" id="logConsumption">
+            <button type="button" class="form-radio-btn" data-value="all">😋 全吃完</button>
+            <button type="button" class="form-radio-btn selected" data-value="half">🙂 吃一半</button>
+            <button type="button" class="form-radio-btn" data-value="little">😐 尝几口</button>
+            <button type="button" class="form-radio-btn" data-value="refused">😫 拒绝</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">宝宝反应</label>
+          <div class="form-radio-group" id="logReaction">
+            <button type="button" class="form-radio-btn selected" data-value="normal">😊 正常</button>
+            <button type="button" class="form-radio-btn" data-value="rash">🔴 出疹</button>
+            <button type="button" class="form-radio-btn" data-value="diarrhea">💩 腹泻</button>
+            <button type="button" class="form-radio-btn" data-value="vomit">🤮 呕吐</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">是否引入新食材？</label>
+          <input type="text" class="form-input" id="logNewFood" placeholder="如有新食材，请输入名称，否则留空" style="background:var(--cream);">
+        </div>
+        <button type="submit" class="form-submit">✅ 保存记录</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== 添加食谱模态框 ========== -->
+  <div class="modal-overlay" id="addRecipeModal">
+    <div class="modal-content">
+      <div class="modal-handle"></div>
+      <button class="modal-close" id="addRecipeModalClose">✕</button>
+      <div class="modal-title">➕ 添加自创食谱</div>
+      <form id="addRecipeForm">
+        <div class="form-group">
+          <label class="form-label">菜名</label>
+          <input type="text" class="form-input" id="arName" placeholder="如：小米南瓜糊" style="background:var(--cream);">
+        </div>
+        <div class="form-group">
+          <label class="form-label">封面表情 <span style="color:var(--brown-lighter);font-weight:400;font-size:0.75rem;">（点击选择）</span></label>
+          <input type="hidden" id="arEmoji" value="🥕">
+          <div id="emojiPicker" style="display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto;padding:8px;background:var(--cream);border-radius:var(--radius-sm);border:2px solid var(--cream-dark);">
+          </div>
+        </div>
+        <div class="form-group" style="display:flex;gap:8px;">
+          <div style="flex:1;">
+            <label class="form-label">最低月龄</label>
+            <input type="number" class="form-input" id="arAgeMin" value="6" min="6" max="36" style="background:var(--cream);">
+          </div>
+          <div style="flex:1;">
+            <label class="form-label">最高月龄</label>
+            <input type="number" class="form-input" id="arAgeMax" value="99" min="6" max="99" style="background:var(--cream);">
+          </div>
+          <div style="flex:1;">
+            <label class="form-label">质地</label>
+            <select class="form-select" id="arTexture" style="background:var(--cream);">
+              <option value="smooth">泥糊状</option>
+              <option value="mashed">碎末状</option>
+              <option value="chunky">小块状</option>
+              <option value="finger">手指食物</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">🥬 食材</label>
+          <div id="arIngredientsList">
+            <div class="ar-ing-row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+              <input type="text" class="form-input ar-ing-name" placeholder="食材名" style="flex:2;min-height:40px;padding:8px 10px;background:var(--cream);">
+              <input type="number" class="form-input ar-ing-weight" placeholder="g" style="width:60px;min-height:40px;padding:8px 6px;background:var(--cream);">
+              <label style="font-size:0.75rem;white-space:nowrap;display:flex;align-items:center;gap:2px;">
+                <input type="checkbox" class="ar-ing-allergen"> 过敏
+              </label>
+              <button type="button" class="ar-ing-del" style="background:none;border:none;font-size:1.2rem;cursor:pointer;min-width:40px;min-height:40px;color:var(--red);">✕</button>
+            </div>
+          </div>
+          <button type="button" id="arAddIng" style="background:none;border:2px dashed var(--coral-light);border-radius:var(--radius-sm);padding:8px;width:100%;font-size:0.85rem;cursor:pointer;color:var(--coral-dark);min-height:40px;">➕ 添加食材</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">👩‍🍳 步骤</label>
+          <div id="arStepsList">
+            <div class="ar-step-row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+              <span style="font-size:0.8rem;font-weight:600;color:var(--brown-light);min-width:20px;">1.</span>
+              <input type="text" class="form-input ar-step-text" placeholder="输入步骤" style="flex:1;min-height:40px;padding:8px 10px;background:var(--cream);">
+              <button type="button" class="ar-step-del" style="background:none;border:none;font-size:1.2rem;cursor:pointer;min-width:40px;min-height:40px;color:var(--red);">✕</button>
+            </div>
+          </div>
+          <button type="button" id="arAddStep" style="background:none;border:2px dashed var(--coral-light);border-radius:var(--radius-sm);padding:8px;width:100%;font-size:0.85rem;cursor:pointer;color:var(--coral-dark);min-height:40px;">➕ 添加步骤</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">📊 营养信息（每份）</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:60px;">
+              <label style="font-size:0.7rem;color:var(--brown-light);">热量(千卡)</label>
+              <input type="number" class="form-input ar-nutri" id="arCalories" value="50" min="0" style="min-height:40px;padding:8px 6px;background:var(--cream);">
+            </div>
+            <div style="flex:1;min-width:60px;">
+              <label style="font-size:0.7rem;color:var(--brown-light);">铁(mg)</label>
+              <input type="number" class="form-input ar-nutri" id="arIron" value="0.5" min="0" step="0.1" style="min-height:40px;padding:8px 6px;background:var(--cream);">
+            </div>
+            <div style="flex:1;min-width:60px;">
+              <label style="font-size:0.7rem;color:var(--brown-light);">钙(mg)</label>
+              <input type="number" class="form-input ar-nutri" id="arCalcium" value="10" min="0" style="min-height:40px;padding:8px 6px;background:var(--cream);">
+            </div>
+            <div style="flex:1;min-width:60px;">
+              <label style="font-size:0.7rem;color:var(--brown-light);">蛋白质(g)</label>
+              <input type="number" class="form-input ar-nutri" id="arProtein" value="2" min="0" step="0.1" style="min-height:40px;padding:8px 6px;background:var(--cream);">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="display:flex;gap:8px;">
+          <div style="flex:1;">
+            <label class="form-label">⏱️ 烹饪时长(分钟)</label>
+            <input type="number" class="form-input" id="arCookTime" value="20" min="5" style="background:var(--cream);min-height:40px;padding:8px 10px;">
+          </div>
+          <div style="flex:2;">
+            <label class="form-label">📦 保存建议</label>
+            <input type="text" class="form-input" id="arStorage" value="冷藏2天" style="background:var(--cream);min-height:40px;padding:8px 10px;">
+          </div>
+        </div>
+
+        <div class="detail-actions" style="margin-top:8px;">
+          <button type="submit" class="btn-primary" style="padding:14px;">✅ 保存食谱</button>
+          <button type="button" class="btn-secondary" id="arCancelBtn" style="padding:14px;">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+'use strict';
+
+/* ============================================================
+   JavaScript 核心逻辑 - 婴幼儿食谱管理系统
+   ============================================================ */
+
+// ============================================================
+// 1. 内置24道经典食谱数据
+// ============================================================
+const DEFAULT_RECIPES = [
+  { id:'r1', name:'胡萝卜泥', cover_emoji:'🥕', age_min:6, age_max:8, texture:'smooth',
+    ingredients:[{name:'胡萝卜', weight_g:50, is_allergen:false}],
+    steps:['胡萝卜去皮切小块','上锅蒸15分钟至筷子能轻松插入','加少量温水用料理棒打成细腻泥糊'],
+    nutrition:{calories:25, iron_mg:0.3, calcium_mg:20, protein_g:0.5},
+    cooking_time:15, storage:'冷藏2天', is_popular:true },
+  { id:'r2', name:'南瓜泥', cover_emoji:'🎃', age_min:6, age_max:9, texture:'smooth',
+    ingredients:[{name:'南瓜', weight_g:60, is_allergen:false}],
+    steps:['南瓜去籽去皮切小块','蒸15分钟至软烂','加少量温水打成泥糊即可'],
+    nutrition:{calories:30, iron_mg:0.4, calcium_mg:15, protein_g:0.8},
+    cooking_time:15, storage:'冷藏2天', is_popular:true },
+  { id:'r3', name:'西兰花泥', cover_emoji:'🥦', age_min:6, age_max:9, texture:'smooth',
+    ingredients:[{name:'西兰花', weight_g:50, is_allergen:false}],
+    steps:['西兰花掰成小朵，盐水浸泡10分钟','焯水2分钟捞出','蒸8分钟至软','加少量温水打成泥'],
+    nutrition:{calories:28, iron_mg:0.7, calcium_mg:40, protein_g:2.0},
+    cooking_time:12, storage:'冷藏1天', is_popular:false },
+  { id:'r4', name:'土豆泥', cover_emoji:'🥔', age_min:6, age_max:9, texture:'smooth',
+    ingredients:[{name:'土豆', weight_g:60, is_allergen:false}],
+    steps:['土豆去皮切小块','煮15分钟至软糯','加少量母乳或配方奶压成泥'],
+    nutrition:{calories:55, iron_mg:0.5, calcium_mg:10, protein_g:1.2},
+    cooking_time:18, storage:'冷藏2天', is_popular:true },
+  { id:'r5', name:'苹果泥', cover_emoji:'🍎', age_min:6, age_max:8, texture:'smooth',
+    ingredients:[{name:'苹果', weight_g:60, is_allergen:false}],
+    steps:['苹果去皮去核切小块','蒸8分钟至软','直接打成泥（无需加水）'],
+    nutrition:{calories:45, iron_mg:0.2, calcium_mg:5, protein_g:0.3},
+    cooking_time:10, storage:'冷藏1天', is_popular:true },
+  { id:'r6', name:'香蕉牛油果泥', cover_emoji:'🥑', age_min:6, age_max:9, texture:'smooth',
+    ingredients:[{name:'香蕉', weight_g:30, is_allergen:false},{name:'牛油果', weight_g:30, is_allergen:false}],
+    steps:['香蕉去皮切段','牛油果对半去核取果肉','两者一起压成泥或打匀','现做现吃，不宜久放'],
+    nutrition:{calories:110, iron_mg:0.4, calcium_mg:10, protein_g:1.5},
+    cooking_time:5, storage:'即做即食', is_popular:true },
+  { id:'r7', name:'菠菜猪肝泥', cover_emoji:'🥬', age_min:7, age_max:12, texture:'smooth',
+    ingredients:[{name:'菠菜', weight_g:30, is_allergen:false},{name:'猪肝', weight_g:20, is_allergen:false}],
+    steps:['猪肝切片，用清水浸泡20分钟去血水','菠菜焯水30秒捞出','猪肝煮至熟透无血丝','两者一起加少量温水打成泥'],
+    nutrition:{calories:75, iron_mg:5.2, calcium_mg:25, protein_g:6.0},
+    cooking_time:25, storage:'冷藏1天', is_popular:true },
+  { id:'r8', name:'番茄鸡肉泥', cover_emoji:'🍅', age_min:7, age_max:12, texture:'smooth',
+    ingredients:[{name:'番茄', weight_g:40, is_allergen:false},{name:'鸡胸肉', weight_g:25, is_allergen:false}],
+    steps:['番茄顶部划十字，开水烫去皮','鸡胸肉去筋膜切小块','鸡肉煮15分钟至熟透','番茄蒸5分钟，与鸡肉一起打成泥'],
+    nutrition:{calories:65, iron_mg:0.6, calcium_mg:12, protein_g:7.0},
+    cooking_time:20, storage:'冷藏2天', is_popular:false },
+  { id:'r9', name:'山药红枣泥', cover_emoji:'🫘', age_min:7, age_max:12, texture:'smooth',
+    ingredients:[{name:'铁棍山药', weight_g:40, is_allergen:false},{name:'红枣', weight_g:15, is_allergen:false}],
+    steps:['山药去皮切段（建议戴手套防过敏）','红枣去核','山药和红枣一起蒸20分钟','加适量温水打成泥'],
+    nutrition:{calories:85, iron_mg:0.9, calcium_mg:18, protein_g:1.8},
+    cooking_time:22, storage:'冷藏2天', is_popular:false },
+  { id:'r10', name:'三文鱼南瓜糊', cover_emoji:'🐟', age_min:8, age_max:18, texture:'mashed',
+    ingredients:[{name:'三文鱼', weight_g:30, is_allergen:true},{name:'南瓜', weight_g:40, is_allergen:false}],
+    steps:['三文鱼切薄片，仔细检查剔除鱼刺','南瓜去皮切小块','三文鱼和南瓜一起蒸15分钟','用叉子压成碎末状（保留颗粒感）'],
+    nutrition:{calories:105, iron_mg:0.5, calcium_mg:14, protein_g:7.5},
+    cooking_time:18, storage:'冷藏1天', is_popular:false },
+  { id:'r11', name:'蛋黄豆腐羹', cover_emoji:'🥚', age_min:8, age_max:18, texture:'mashed',
+    ingredients:[{name:'鸡蛋', weight_g:30, is_allergen:true},{name:'嫩豆腐', weight_g:50, is_allergen:true}],
+    steps:['鸡蛋煮熟取蛋黄','嫩豆腐用勺子碾碎','蛋黄加少量温水调成糊','与豆腐碎混合拌匀即可'],
+    nutrition:{calories:80, iron_mg:1.2, calcium_mg:45, protein_g:6.5},
+    cooking_time:12, storage:'即做即食', is_popular:true },
+  { id:'r12', name:'鳕鱼西兰花泥', cover_emoji:'🐟', age_min:8, age_max:18, texture:'mashed',
+    ingredients:[{name:'鳕鱼', weight_g:35, is_allergen:true},{name:'西兰花', weight_g:30, is_allergen:false}],
+    steps:['鳕鱼解冻后检查确认无刺','西兰花焯水后切碎','鳕鱼蒸10分钟至熟透','两者混合压成碎末状'],
+    nutrition:{calories:70, iron_mg:0.6, calcium_mg:35, protein_g:8.0},
+    cooking_time:15, storage:'冷藏1天', is_popular:false },
+  { id:'r13', name:'番茄牛肉碎末', cover_emoji:'🥩', age_min:9, age_max:24, texture:'mashed',
+    ingredients:[{name:'番茄', weight_g:40, is_allergen:false},{name:'牛里脊', weight_g:30, is_allergen:false}],
+    steps:['牛肉去筋膜切小块，用辅食机打碎','番茄去皮切小丁','锅中加少许油，先炒牛肉至变色','加入番茄丁炒出汁，加水焖煮10分钟至软烂'],
+    nutrition:{calories:110, iron_mg:2.5, calcium_mg:10, protein_g:9.0},
+    cooking_time:25, storage:'冷藏2天', is_popular:true },
+  { id:'r14', name:'蔬菜鸡肉粥', cover_emoji:'🥣', age_min:9, age_max:24, texture:'mashed',
+    ingredients:[{name:'大米', weight_g:20, is_allergen:false},{name:'鸡胸肉', weight_g:20, is_allergen:false},{name:'胡萝卜', weight_g:20, is_allergen:false}],
+    steps:['大米淘洗后浸泡30分钟','鸡肉切碎末，胡萝卜切小丁','大米加足量水煮至开花','加入鸡肉和胡萝卜继续煮10分钟至稠软'],
+    nutrition:{calories:95, iron_mg:0.6, calcium_mg:12, protein_g:5.5},
+    cooking_time:40, storage:'冷藏2天', is_popular:true },
+  { id:'r15', name:'红薯苹果软饼', cover_emoji:'🍠', age_min:10, age_max:24, texture:'finger',
+    ingredients:[{name:'红薯', weight_g:50, is_allergen:false},{name:'苹果', weight_g:30, is_allergen:false},{name:'低筋面粉', weight_g:15, is_allergen:true}],
+    steps:['红薯去皮蒸熟压成泥','苹果擦成细丝','红薯泥、苹果丝、面粉混合拌匀','平底锅小火煎至两面金黄（不用油）'],
+    nutrition:{calories:85, iron_mg:0.5, calcium_mg:15, protein_g:1.5},
+    cooking_time:25, storage:'冷藏1天', is_popular:false },
+  { id:'r16', name:'胡萝卜黄瓜条', cover_emoji:'🥕', age_min:10, age_max:24, texture:'finger',
+    ingredients:[{name:'胡萝卜', weight_g:30, is_allergen:false},{name:'黄瓜', weight_g:30, is_allergen:false}],
+    steps:['胡萝卜去皮切成长条（手指粗细）','黄瓜去皮去瓤切长条','胡萝卜煮至微软（保留一定硬度供抓握）','黄瓜条生食即可（确保软硬适中）'],
+    nutrition:{calories:25, iron_mg:0.3, calcium_mg:18, protein_g:0.8},
+    cooking_time:10, storage:'即做即食', is_popular:false },
+  { id:'r17', name:'三文鱼蔬菜丸', cover_emoji:'🐟', age_min:11, age_max:24, texture:'finger',
+    ingredients:[{name:'三文鱼', weight_g:30, is_allergen:true},{name:'土豆', weight_g:30, is_allergen:false},{name:'西兰花', weight_g:15, is_allergen:false}],
+    steps:['三文鱼蒸熟去刺压碎','土豆蒸熟压泥','西兰花焯水切碎末','所有材料混合搓成小丸子（可冷藏定型）'],
+    nutrition:{calories:90, iron_mg:0.7, calcium_mg:22, protein_g:6.0},
+    cooking_time:25, storage:'冷藏2天', is_popular:false },
+  { id:'r18', name:'番茄鸡蛋面', cover_emoji:'🍜', age_min:12, age_max:99, texture:'chunky',
+    ingredients:[{name:'番茄', weight_g:40, is_allergen:false},{name:'鸡蛋', weight_g:30, is_allergen:true},{name:'宝宝面条', weight_g:25, is_allergen:true}],
+    steps:['番茄去皮切小丁','鸡蛋打散备用','锅中加油炒番茄出汁后加水','水开下面条煮至软烂','淋入蛋液搅散，煮1分钟即可'],
+    nutrition:{calories:125, iron_mg:1.0, calcium_mg:20, protein_g:6.0},
+    cooking_time:15, storage:'即做即食', is_popular:true },
+  { id:'r19', name:'牛肉小馄饨', cover_emoji:'🥟', age_min:12, age_max:99, texture:'chunky',
+    ingredients:[{name:'牛里脊', weight_g:25, is_allergen:false},{name:'馄饨皮', weight_g:20, is_allergen:true},{name:'胡萝卜', weight_g:15, is_allergen:false}],
+    steps:['牛肉去筋膜剁成泥','胡萝卜擦细丝后剁碎','牛肉和胡萝卜混合做馅','包成迷你小馄饨','水开后下锅煮至浮起再煮3分钟'],
+    nutrition:{calories:140, iron_mg:2.0, calcium_mg:15, protein_g:8.0},
+    cooking_time:35, storage:'冷冻1个月（生馄饨）', is_popular:true },
+  { id:'r20', name:'奶酪西兰花饭团', cover_emoji:'🧀', age_min:12, age_max:99, texture:'finger',
+    ingredients:[{name:'奶酪', weight_g:15, is_allergen:true},{name:'西兰花', weight_g:20, is_allergen:false},{name:'软米饭', weight_g:50, is_allergen:false}],
+    steps:['西兰花焯水后切碎末','奶酪切小碎丁','米饭、西兰花、奶酪混合拌匀','捏成小饭团形状即可'],
+    nutrition:{calories:135, iron_mg:0.6, calcium_mg:90, protein_g:5.0},
+    cooking_time:15, storage:'冷藏1天', is_popular:false },
+  { id:'r21', name:'鸡肉南瓜烩饭', cover_emoji:'🍚', age_min:14, age_max:99, texture:'chunky',
+    ingredients:[{name:'鸡胸肉', weight_g:25, is_allergen:false},{name:'南瓜', weight_g:30, is_allergen:false},{name:'软米饭', weight_g:50, is_allergen:false}],
+    steps:['鸡肉切小丁，南瓜去皮切小丁','锅中加油先炒鸡肉','加入南瓜翻炒','加少量水焖煮至南瓜软烂','加入米饭拌匀收汁'],
+    nutrition:{calories:130, iron_mg:0.8, calcium_mg:15, protein_g:7.0},
+    cooking_time:25, storage:'冷藏1天', is_popular:false },
+  { id:'r22', name:'蔬菜鸡蛋饼', cover_emoji:'🥞', age_min:14, age_max:99, texture:'finger',
+    ingredients:[{name:'鸡蛋', weight_g:30, is_allergen:true},{name:'胡萝卜', weight_g:15, is_allergen:false},{name:'低筋面粉', weight_g:15, is_allergen:true}],
+    steps:['胡萝卜擦细丝焯水','鸡蛋打散加入面粉搅匀','加入胡萝卜丝拌匀','平底锅小火煎至两面金黄','切成适合宝宝抓握的小块'],
+    nutrition:{calories:105, iron_mg:1.0, calcium_mg:18, protein_g:5.5},
+    cooking_time:15, storage:'冷藏1天', is_popular:true },
+  { id:'r23', name:'番茄牛肉意面', cover_emoji:'🍝', age_min:18, age_max:99, texture:'chunky',
+    ingredients:[{name:'番茄', weight_g:40, is_allergen:false},{name:'牛里脊', weight_g:25, is_allergen:false},{name:'宝宝意面', weight_g:30, is_allergen:true}],
+    steps:['牛肉剁碎末','番茄去皮切碎','意面煮至软烂捞出','锅中炒牛肉末至变色，加番茄炒出汁','加意面翻拌均匀即可'],
+    nutrition:{calories:170, iron_mg:2.2, calcium_mg:15, protein_g:9.0},
+    cooking_time:30, storage:'即做即食', is_popular:false },
+  { id:'r24', name:'鲜虾蔬菜蒸饺', cover_emoji:'🦐', age_min:18, age_max:99, texture:'chunky',
+    ingredients:[{name:'虾仁', weight_g:25, is_allergen:true},{name:'胡萝卜', weight_g:15, is_allergen:false},{name:'饺子皮', weight_g:25, is_allergen:true}],
+    steps:['虾仁去虾线剁成泥','胡萝卜擦细丝剁碎','虾泥和胡萝卜混合做馅','包成小饺子','上锅蒸12分钟至熟透'],
+    nutrition:{calories:130, iron_mg:1.2, calcium_mg:30, protein_g:8.5},
+    cooking_time:25, storage:'冷冻1个月（生饺子）', is_popular:false },
+
+  // ========== 以下为v2新增16道食谱（遵循中国居民膳食指南2022） ==========
+
+  { id:'r25', name:'梨子泥', cover_emoji:'🍐', age_min:6, age_max:8, texture:'smooth',
+    ingredients:[{name:'梨', weight_g:60, is_allergen:false}],
+    steps:['梨去皮去核切小块','蒸8分钟至软','直接打成泥（无需加水）','可缓解宝宝便秘'],
+    nutrition:{calories:35, iron_mg:0.2, calcium_mg:8, protein_g:0.3},
+    cooking_time:10, storage:'冷藏1天', is_popular:false },
+  { id:'r26', name:'冬瓜泥', cover_emoji:'🫒', age_min:6, age_max:9, texture:'smooth',
+    ingredients:[{name:'冬瓜', weight_g:60, is_allergen:false}],
+    steps:['冬瓜去皮去瓤切小块','煮10分钟至透明软烂','加少量温水打成泥','冬瓜水分大，可不用额外加水'],
+    nutrition:{calories:15, iron_mg:0.2, calcium_mg:15, protein_g:0.4},
+    cooking_time:12, storage:'冷藏1天', is_popular:false },
+  { id:'r27', name:'卷心菜泥', cover_emoji:'🥬', age_min:6, age_max:9, texture:'smooth',
+    ingredients:[{name:'卷心菜', weight_g:50, is_allergen:false}],
+    steps:['卷心菜洗净取嫩叶部分','焯水2分钟至软','加少量温水打成泥','富含维生素C，搭配高铁食物更佳'],
+    nutrition:{calories:18, iron_mg:0.3, calcium_mg:30, protein_g:0.8},
+    cooking_time:8, storage:'冷藏1天', is_popular:false },
+  { id:'r28', name:'玉米糊', cover_emoji:'🌽', age_min:7, age_max:12, texture:'smooth',
+    ingredients:[{name:'甜玉米', weight_g:50, is_allergen:false}],
+    steps:['甜玉米剥粒','煮熟后加少量水打成泥','过筛去除玉米皮纤维','可搭配配方奶调稀'],
+    nutrition:{calories:55, iron_mg:0.4, calcium_mg:5, protein_g:1.2},
+    cooking_time:15, storage:'冷藏1天', is_popular:false },
+  { id:'r29', name:'牛肉土豆泥', cover_emoji:'🥩', age_min:7, age_max:12, texture:'smooth',
+    ingredients:[{name:'牛里脊', weight_g:25, is_allergen:false},{name:'土豆', weight_g:40, is_allergen:false}],
+    steps:['牛肉去筋膜切小块，煮至熟透','土豆去皮切块蒸熟','两者一起加少量汤汁打成泥','富含铁和碳水化合物，营养互补'],
+    nutrition:{calories:80, iron_mg:2.0, calcium_mg:8, protein_g:5.5},
+    cooking_time:25, storage:'冷藏2天', is_popular:true },
+  { id:'r30', name:'鸡肉玉米泥', cover_emoji:'🐔', age_min:7, age_max:12, texture:'smooth',
+    ingredients:[{name:'鸡胸肉', weight_g:20, is_allergen:false},{name:'甜玉米', weight_g:40, is_allergen:false}],
+    steps:['鸡胸肉去筋膜切丁煮熟','甜玉米剥粒煮熟','两者加少量水打成泥','过筛去除玉米皮纤维'],
+    nutrition:{calories:65, iron_mg:0.5, calcium_mg:6, protein_g:5.0},
+    cooking_time:20, storage:'冷藏2天', is_popular:false },
+  { id:'r31', name:'紫薯山药泥', cover_emoji:'🍠', age_min:8, age_max:18, texture:'mashed',
+    ingredients:[{name:'紫薯', weight_g:35, is_allergen:false},{name:'铁棍山药', weight_g:35, is_allergen:false}],
+    steps:['紫薯和山药分别去皮切块','一起蒸20分钟至软烂','用叉子压成碎末状','花青素丰富，颜色鲜艳吸引宝宝'],
+    nutrition:{calories:75, iron_mg:0.6, calcium_mg:20, protein_g:1.5},
+    cooking_time:22, storage:'冷藏2天', is_popular:false },
+  { id:'r32', name:'番茄猪肝粥', cover_emoji:'🥣', age_min:8, age_max:18, texture:'mashed',
+    ingredients:[{name:'大米', weight_g:20, is_allergen:false},{name:'猪肝', weight_g:15, is_allergen:false},{name:'番茄', weight_g:20, is_allergen:false}],
+    steps:['猪肝浸泡去血水后煮熟剁碎','番茄去皮切碎末','大米煮粥至软烂','加入猪肝碎和番茄碎再煮5分钟','番茄中的维C促进铁吸收'],
+    nutrition:{calories:70, iron_mg:4.0, calcium_mg:12, protein_g:4.5},
+    cooking_time:35, storage:'冷藏1天', is_popular:true },
+  { id:'r33', name:'西兰花胡萝卜糕', cover_emoji:'🥦', age_min:10, age_max:24, texture:'finger',
+    ingredients:[{name:'西兰花', weight_g:25, is_allergen:false},{name:'胡萝卜', weight_g:20, is_allergen:false},{name:'低筋面粉', weight_g:20, is_allergen:true},{name:'鸡蛋', weight_g:20, is_allergen:true}],
+    steps:['西兰花焯水切碎末','胡萝卜擦细丝焯水','鸡蛋打散加面粉调成糊','加入蔬菜碎拌匀','倒入模具蒸15分钟至凝固','脱模切条方便宝宝抓握'],
+    nutrition:{calories:75, iron_mg:0.8, calcium_mg:25, protein_g:3.5},
+    cooking_time:20, storage:'冷藏2天', is_popular:false },
+  { id:'r34', name:'香蕉燕麦饼', cover_emoji:'🥞', age_min:10, age_max:24, texture:'finger',
+    ingredients:[{name:'香蕉', weight_g:40, is_allergen:false},{name:'即食燕麦', weight_g:15, is_allergen:false},{name:'鸡蛋', weight_g:20, is_allergen:true}],
+    steps:['香蕉压成泥','鸡蛋打散加入香蕉泥搅匀','加入燕麦片拌成糊状','平底锅小火煎至两面金黄','切成条状方便宝宝抓握'],
+    nutrition:{calories:95, iron_mg:0.7, calcium_mg:15, protein_g:3.0},
+    cooking_time:12, storage:'冷藏1天', is_popular:false },
+  { id:'r35', name:'冬瓜肉丸汤', cover_emoji:'🥣', age_min:12, age_max:99, texture:'chunky',
+    ingredients:[{name:'猪里脊', weight_g:25, is_allergen:false},{name:'冬瓜', weight_g:40, is_allergen:false},{name:'玉米淀粉', weight_g:5, is_allergen:false}],
+    steps:['猪里脊剁成泥加少许淀粉拌匀','搓成小肉丸','冬瓜去皮切小片','水开后下肉丸煮至浮起','加入冬瓜煮5分钟至软'],
+    nutrition:{calories:85, iron_mg:0.8, calcium_mg:18, protein_g:6.0},
+    cooking_time:20, storage:'即做即食', is_popular:false },
+  { id:'r36', name:'鸡蛋时蔬炒饭', cover_emoji:'🍚', age_min:12, age_max:99, texture:'chunky',
+    ingredients:[{name:'鸡蛋', weight_g:25, is_allergen:true},{name:'软米饭', weight_g:50, is_allergen:false},{name:'胡萝卜', weight_g:15, is_allergen:false},{name:'黄瓜', weight_g:15, is_allergen:false}],
+    steps:['鸡蛋打散炒熟盛出','胡萝卜和黄瓜切小丁','锅中加少许油炒胡萝卜丁','加入米饭翻炒均匀','加入鸡蛋和黄瓜丁拌匀即可'],
+    nutrition:{calories:130, iron_mg:0.9, calcium_mg:15, protein_g:5.0},
+    cooking_time:15, storage:'即做即食', is_popular:true },
+  { id:'r37', name:'土豆牛肉饼', cover_emoji:'🥩', age_min:12, age_max:99, texture:'finger',
+    ingredients:[{name:'牛里脊', weight_g:25, is_allergen:false},{name:'土豆', weight_g:40, is_allergen:false},{name:'玉米淀粉', weight_g:5, is_allergen:false}],
+    steps:['牛肉剁成泥','土豆蒸熟压成泥','牛肉泥、土豆泥、淀粉混合拌匀','团成小饼状','平底锅小火煎至两面熟透','切成条状方便抓握'],
+    nutrition:{calories:100, iron_mg:2.2, calcium_mg:10, protein_g:6.5},
+    cooking_time:25, storage:'冷藏2天', is_popular:true },
+  { id:'r38', name:'彩蔬鳕鱼饼', cover_emoji:'🐟', age_min:14, age_max:99, texture:'finger',
+    ingredients:[{name:'鳕鱼', weight_g:30, is_allergen:true},{name:'胡萝卜', weight_g:15, is_allergen:false},{name:'西兰花', weight_g:15, is_allergen:false},{name:'玉米淀粉', weight_g:8, is_allergen:false}],
+    steps:['鳕鱼蒸熟去刺压碎','胡萝卜和西兰花焯水切碎末','所有材料加淀粉混合拌匀','团成小饼状','平底锅小火煎至两面金黄'],
+    nutrition:{calories:80, iron_mg:0.6, calcium_mg:30, protein_g:7.0},
+    cooking_time:20, storage:'冷藏2天', is_popular:false },
+  { id:'r39', name:'番茄虾滑汤', cover_emoji:'🦐', age_min:18, age_max:99, texture:'chunky',
+    ingredients:[{name:'虾仁', weight_g:25, is_allergen:true},{name:'番茄', weight_g:35, is_allergen:false},{name:'玉米淀粉', weight_g:5, is_allergen:false}],
+    steps:['虾仁去虾线剁成泥加淀粉搅上劲','番茄去皮切小丁','锅中炒番茄出汁后加水','水开用勺子舀入虾滑','煮至虾滑浮起再煮2分钟即可'],
+    nutrition:{calories:75, iron_mg:0.9, calcium_mg:25, protein_g:7.5},
+    cooking_time:18, storage:'即做即食', is_popular:false },
+  { id:'r40', name:'香菇鸡肉面', cover_emoji:'🍜', age_min:18, age_max:99, texture:'chunky',
+    ingredients:[{name:'鸡胸肉', weight_g:20, is_allergen:false},{name:'香菇', weight_g:15, is_allergen:false},{name:'宝宝面条', weight_g:30, is_allergen:true},{name:'胡萝卜', weight_g:15, is_allergen:false}],
+    steps:['鸡肉切小丁','香菇泡发后切薄片，胡萝卜切小丁','锅中加油炒鸡肉、香菇和胡萝卜','加水煮开后下面条','煮至面条软烂收汁即可'],
+    nutrition:{calories:120, iron_mg:0.8, calcium_mg:12, protein_g:6.5},
+    cooking_time:20, storage:'即做即食', is_popular:false }
+];
+
+// ============================================================
+// 2. 常量与工具函数
+// ============================================================
+const STORAGE_KEY = 'baby_food_manager_data';
+let _addingNewBaby = false; // 标记是否正在添加新宝宝
+const TEXTURE_LABELS = { smooth:'泥糊状', mashed:'碎末状', chunky:'小块状', finger:'手指食物' };
+const CONSUMPTION_EMOJI = { all:'😋', half:'🙂', little:'😐', refused:'😫' };
+const REACTION_EMOJI = { normal:'😊', rash:'🔴', diarrhea:'💩', vomit:'🤮' };
+const CONSUMPTION_RATIO = { all:1, half:0.5, little:0.25, refused:0 };
+
+// 中国居民膳食营养素参考摄入量（婴幼儿）
+const NUTRITION_TARGETS = [
+  { maxMonths:12, calories:700, iron_mg:10, calcium_mg:250, protein_g:20 },
+  { maxMonths:24, calories:950, iron_mg:10, calcium_mg:600, protein_g:25 },
+  { maxMonths:99, calories:1100, iron_mg:10, calcium_mg:600, protein_g:30 }
+];
+
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+function getToday() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function daysBetween(a, b) {
+  const da = new Date(a), db = new Date(b);
+  da.setHours(0,0,0,0); db.setHours(0,0,0,0);
+  return Math.round((db - da) / 86400000);
+}
+
+// 计算月龄（精确到天）
+function getAgeDetail(birthdayStr) {
+  if (!birthdayStr) return null;
+  const birth = new Date(birthdayStr);
+  const now = new Date();
+  let years = now.getFullYear() - birth.getFullYear();
+  let months = now.getMonth() - birth.getMonth();
+  let days = now.getDate() - birth.getDate();
+  if (days < 0) {
+    months--;
+    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) { years--; months += 12; }
+  const totalMonths = years * 12 + months;
+  return { years, months, days, totalMonths };
+}
+
+// 食材→过敏原分类映射
+function getAllergenCategory(ingredientName) {
+  const map = {
+    '鸡蛋':'鸡蛋','牛奶':'牛奶','奶酪':'牛奶','嫩豆腐':'大豆','豆腐':'大豆',
+    '低筋面粉':'麸质','宝宝面条':'麸质','面条':'麸质','馄饨皮':'麸质',
+    '饺子皮':'麸质','意面':'麸质','面粉':'麸质','宝宝意面':'麸质',
+    '三文鱼':'海鲜','鳕鱼':'海鲜','虾仁':'海鲜'
+  };
+  return map[ingredientName] || null;
+}
+
+// 检查食谱是否含有宝宝的过敏原
+function recipeHasAllergen(recipe, allergies) {
+  if (!allergies || allergies.length === 0) return false;
+  return recipe.ingredients.some(ing => {
+    if (!ing.is_allergen) return false;
+    const cat = getAllergenCategory(ing.name);
+    return cat && allergies.includes(cat);
+  });
+}
+
+// 获取适龄推荐营养目标
+function getNutritionTarget(totalMonths) {
+  for (const t of NUTRITION_TARGETS) {
+    if (totalMonths <= t.maxMonths) return t;
+  }
+  return NUTRITION_TARGETS[NUTRITION_TARGETS.length-1];
+}
+
+// 安全性检查：<12月食谱禁用蜂蜜、整颗坚果、果冻
+function checkForbiddenWords(recipe) {
+  if (recipe.age_min >= 12) return recipe;
+  const forbidden = ['蜂蜜','整颗坚果','果冻'];
+  const warning = '⚠️ 根据《中国居民膳食指南》，1岁内宝宝不宜食用此食材，已替换为推荐替代方案。';
+  const steps = recipe.steps.map(s => {
+    let step = s;
+    for (const word of forbidden) {
+      if (step.includes(word)) {
+        step = step.replace(word, `${word}(${warning})`);
+      }
+    }
+    return step;
+  });
+  return { ...recipe, steps };
+}
+
+// ============================================================
+// 3. 全局状态管理
+// ============================================================
+let appData = loadData();
+
+function getDefaultData() {
+  return {
+    babies: [],
+    activeBabyId: null,
+    recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
+    feedingLogs: [],
+    safetyRecords: []
+  };
+}
+
+function getActiveBaby() {
+  if (!appData.activeBabyId || !appData.babies || appData.babies.length === 0) return null;
+  return appData.babies.find(b => b.id === appData.activeBabyId) || null;
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      // 始终用最新内置食谱（40道），保留用户自创食谱（id以u_开头）
+      const userRecipes = (data.recipes || []).filter(r => r.id && r.id.startsWith('u_'));
+      data.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+      for (const ur of userRecipes) data.recipes.push(ur);
+      // 兼容旧版本：单baby → 多baby迁移
+      if (data.baby && (!data.babies || data.babies.length === 0)) {
+        data.babies = [data.baby];
+        data.activeBabyId = data.baby.id;
+        delete data.baby;
+      }
+      if (!data.babies) data.babies = [];
+      if (!data.activeBabyId && data.babies.length > 0) {
+        data.activeBabyId = data.babies[0].id;
+      }
+      return data;
+    }
+  } catch(e) { /* ignore */ }
+  return getDefaultData();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  } catch(e) { console.warn('保存失败', e); }
+}
+
+// ============================================================
+// 4. Toast 通知系统
+// ============================================================
+function showToast(msg) {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => { if (el.parentNode) el.remove(); }, 3000);
+}
+
+// ============================================================
+// 5. 页面导航（Tab切换）
+// ============================================================
+function switchTab(tabId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+  // 切到日志页时刷新
+  if (tabId === 'pageLog') { renderLogs(); renderNutrition(); }
+  if (tabId === 'pageRecipes') { renderAllRecipes(); }
+}
+
+// ============================================================
+// 6. 模态框管理
+// ============================================================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.classList.remove('open');
+  });
+  document.body.style.overflow = '';
+}
+
+// ============================================================
+// 7. 宝宝档案渲染
+// ============================================================
+function renderBabyHeader() {
+  const baby = getActiveBaby();
+  const avatarEl = document.getElementById('babyAvatarDisplay');
+  const nameEl = document.getElementById('babyNameDisplay');
+  const ageEl = document.getElementById('babyAgeDisplay');
+  const allergiesEl = document.getElementById('babyAllergiesDisplay');
+
+  if (!baby) {
+    avatarEl.textContent = '👶';
+    nameEl.textContent = '点击设置宝宝档案';
+    ageEl.innerHTML = '👤 月龄: <strong>--</strong>';
+    allergiesEl.innerHTML = '';
+    return;
+  }
+
+  avatarEl.textContent = baby.avatar || '👶';
+  nameEl.textContent = baby.name;
+  const detail = getAgeDetail(baby.birthday);
+  if (detail) {
+    ageEl.innerHTML = `👤 月龄: <strong>${detail.totalMonths}个月零${detail.days}天</strong>（${detail.years}岁${detail.months}个月${detail.days}天）`;
+  } else {
+    ageEl.innerHTML = '👤 月龄: <strong>--</strong>';
+  }
+
+  if (baby.allergies && baby.allergies.length > 0) {
+    allergiesEl.innerHTML = baby.allergies.map(a => `<span class="allergy-tag">🚫 ${a}</span>`).join('');
+  } else {
+    allergiesEl.innerHTML = '';
+  }
+}
+
+function renderProfileForm() {
+  const baby = getActiveBaby();
+  if (!baby) return;
+  document.getElementById('profileName').value = baby.name || '';
+  document.getElementById('profileBirthday').value = baby.birthday || '';
+  // 头像
+  document.querySelectorAll('#avatarSelector .avatar-option').forEach(el => {
+    el.classList.toggle('selected', el.dataset.avatar === baby.avatar);
+  });
+  // 过敏源
+  document.querySelectorAll('#allergiesGroup .form-radio-btn').forEach(el => {
+    el.classList.toggle('selected', baby.allergies && baby.allergies.includes(el.dataset.value));
+  });
+  // 喂养方式
+  document.querySelectorAll('#feedingGroup .form-radio-btn').forEach(el => {
+    el.classList.toggle('selected', el.dataset.value === baby.feeding_preference);
+  });
+}
+
+// ============================================================
+// 7b. 宝宝列表渲染（档案页）
+// ============================================================
+function renderBabyList() {
+  const container = document.getElementById('babyListContainer');
+  if (!container) return;
+  const babies = appData.babies || [];
+
+  if (babies.length === 0) {
+    container.innerHTML = '<div class="empty-state" style="padding:16px;"><div class="empty-icon">👶</div><div class="empty-text">还没有添加宝宝，点击下方按钮添加</div></div>';
+    return;
+  }
+
+  container.innerHTML = '<div style="display:flex;flex-direction:column;gap:8px;">' +
+    babies.map(b => {
+      const isActive = b.id === appData.activeBabyId;
+      const detail = getAgeDetail(b.birthday);
+      const ageText = detail ? `${detail.totalMonths}个月` : '--';
+      return `<div class="baby-list-item" data-baby-id="${b.id}" style="
+        display:flex;align-items:center;gap:12px;
+        padding:12px;border-radius:var(--radius-sm);
+        background:${isActive ? 'var(--coral-light)' : 'var(--cream)'};
+        border:2px solid ${isActive ? 'var(--coral)' : 'transparent'};
+        cursor:pointer;transition:all 0.2s;
+        min-height:48px;-webkit-tap-highlight-color:transparent;
+        position:relative;
+      ">
+        <span style="font-size:1.8rem;">${b.avatar || '👶'}</span>
+        <div style="flex:1;">
+          <div style="font-weight:600;font-size:0.9rem;">${b.name}</div>
+          <div style="font-size:0.75rem;color:var(--brown-light);">${ageText} · ${b.feeding_preference || ''}${b.allergies && b.allergies.length > 0 ? ' · 🚫' + b.allergies.join('/') : ''}</div>
+        </div>
+        ${isActive ? '<span style="background:var(--coral);color:white;font-size:0.65rem;padding:2px 8px;border-radius:10px;font-weight:600;">当前</span>' : '<span style="color:var(--brown-lighter);font-size:0.7rem;">点击切换</span>'}
+      </div>`;
+    }).join('') + '</div>';
+
+  // 绑定点击切换
+  container.querySelectorAll('.baby-list-item').forEach(el => {
+    el.addEventListener('click', function() {
+      const bid = this.dataset.babyId;
+      if (bid) {
+        _addingNewBaby = false; // 取消新增模式
+        appData.activeBabyId = bid;
+        saveData();
+        refreshAllViews();
+        renderBabyList();
+        // 将选中宝宝的资料加载到表单
+        const baby = getActiveBaby();
+        if (baby) {
+          document.getElementById('profileName').value = baby.name || '';
+          document.getElementById('profileBirthday').value = baby.birthday || '';
+          document.querySelectorAll('#avatarSelector .avatar-option').forEach(el => {
+            el.classList.toggle('selected', el.dataset.avatar === baby.avatar);
+          });
+          document.querySelectorAll('#allergiesGroup .form-radio-btn').forEach(el => {
+            el.classList.toggle('selected', baby.allergies && baby.allergies.includes(el.dataset.value));
+          });
+          document.querySelectorAll('#feedingGroup .form-radio-btn').forEach(el => {
+            el.classList.toggle('selected', el.dataset.value === baby.feeding_preference);
+          });
+        }
+        showToast('已切换到 ' + (baby ? baby.name : ''));
+      }
+    });
+  });
+}
+
+// 宝宝切换（首页箭头）
+function switchBaby(direction) {
+  const babies = appData.babies || [];
+  if (babies.length < 2) return;
+  const idx = babies.findIndex(b => b.id === appData.activeBabyId);
+  if (idx < 0) { appData.activeBabyId = babies[0].id; }
+  else {
+    let newIdx = (idx + direction + babies.length) % babies.length;
+    // 如果有两个宝宝，方向1跳到另一个，方向-1跳到前一个
+    appData.activeBabyId = babies[newIdx].id;
+  }
+  saveData();
+  refreshAllViews();
+  const baby = getActiveBaby();
+  if (baby) showToast('👶 已切换到 ' + baby.name);
+}
+
+// 统一刷新所有视图
+function refreshAllViews() {
+  renderBabyHeader();
+  renderAllergenFilterChips();
+  updateBlockedStats();
+  renderAlertBar();
+  renderHomeRecipes();
+  renderRanking();
+  renderLogs();
+  renderNutrition();
+  renderSafetyRecords();
+  renderBabyList();
+}
+
+// ============================================================
+// 8. 排敏警示条（3天观察期）
+// ============================================================
+function renderAlertBar() {
+  const bar = document.getElementById('alertBar');
+  const text = document.getElementById('alertBarText');
+  const baby = getActiveBaby();
+  if (!baby) { bar.classList.add('hidden'); return; }
+
+  // 查找当前宝宝的所有带新食材的记录
+  const logs = appData.feedingLogs.filter(l =>
+    l.baby_id === baby.id && l.new_food_introduced && l.new_food_introduced.trim()
+  );
+  let activeAlert = null;
+  for (const log of logs) {
+    const daysPassed = daysBetween(log.date, getToday());
+    const remaining = 3 - daysPassed;
+    if (remaining > 0) {
+      activeAlert = { food: log.new_food_introduced, remaining, date: log.date };
+      break;
+    }
+  }
+
+  if (activeAlert) {
+    bar.classList.remove('hidden');
+    text.textContent = `⚠️ 【排敏中】${activeAlert.food}已引入（${activeAlert.date}），剩余${activeAlert.remaining}天观察期，请暂缓引入其他新食材`;
+  } else {
+    bar.classList.add('hidden');
+    // 自动生成安全解锁记录
+    for (const log of logs) {
+      const daysPassed = daysBetween(log.date, getToday());
+      if (daysPassed >= 3) {
+        const exists = appData.safetyRecords.some(r =>
+          r.baby_id === baby.id && r.food_name === log.new_food_introduced
+        );
+        if (!exists) {
+          appData.safetyRecords.push({
+            food_name: log.new_food_introduced,
+            unlocked_date: log.date,
+            baby_id: baby.id
+          });
+          saveData();
+        }
+      }
+    }
+  }
+}
+
+function renderSafetyRecords() {
+  const container = document.getElementById('safetyRecords');
+  const baby = getActiveBaby();
+  const records = baby ? appData.safetyRecords.filter(r => r.baby_id === baby.id) : [];
+  if (records.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div><div class="empty-text">暂无解锁记录</div></div>';
+    return;
+  }
+  container.innerHTML = records.map(r =>
+    `<div class="log-entry" style="margin-bottom:6px;">
+      <span style="font-size:1.4rem;flex-shrink:0;">✅</span>
+      <div class="log-info">
+        <div class="log-recipe-name">${r.food_name} 已安全解锁</div>
+        <div class="log-meta">排敏日期: ${r.unlocked_date} → 观察期结束</div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+// ============================================================
+// 9. 食谱渲染（核心）
+// ============================================================
+function getCurrentMonthAge() {
+  if (!getActiveBaby() || !getActiveBaby().birthday) return null;
+  const detail = getAgeDetail(getActiveBaby().birthday);
+  return detail ? detail.totalMonths : null;
+}
+
+function renderRecipeCard(recipe, isLocked) {
+  const baby = getActiveBaby();
+  const allergies = baby ? (baby.allergies || []) : [];
+  const hasAllergen = recipeHasAllergen(recipe, allergies);
+
+  return `
+    <div class="recipe-card ${isLocked ? 'locked' : ''}" data-recipe-id="${recipe.id}" onclick="${isLocked ? '' : `showRecipeDetail('${recipe.id}')`}">
+      ${hasAllergen ? '<div class="card-allergen">⚠️含过敏原</div>' : ''}
+      <span class="card-emoji">${recipe.cover_emoji}</span>
+      <div class="card-name">${recipe.name}</div>
+      <div class="card-tags">
+        <span class="card-tag ${recipe.is_popular ? 'highlight' : ''}">👶 ${recipe.age_min}M${recipe.age_max < 99 ? '-'+recipe.age_max+'M' : '+'}</span>
+        <span class="card-tag">⏱️ ${recipe.cooking_time}min</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderRecipeGrid(containerId, recipes) {
+  const container = document.getElementById(containerId);
+  if (!recipes || recipes.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">🍼</div><div class="empty-text">没有符合条件的食谱</div></div>';
+    return;
+  }
+  const currentAge = getCurrentMonthAge();
+  container.innerHTML = recipes.map(r => {
+    const isLocked = currentAge !== null && currentAge < r.age_min;
+    return renderRecipeCard(r, isLocked);
+  }).join('');
+
+  // 为锁定的卡片绑定点击提示
+  container.querySelectorAll('.recipe-card.locked').forEach(card => {
+    card.addEventListener('click', function(e) {
+      e.stopPropagation();
+      showToast('🔒 宝宝再大一点再吃哦！');
+    });
+  });
+}
+
+// 首页食谱（带筛选）
+function renderHomeRecipes() {
+  const recipes = getFilteredRecipes();
+  renderRecipeGrid('recipeGrid', recipes);
+}
+
+// 食谱库全部（带搜索）
+function renderAllRecipes() {
+  const query = (document.getElementById('recipeSearch').value || '').trim();
+  let recipes = appData.recipes;
+  if (query) {
+    recipes = recipes.filter(r => r.name.includes(query));
+  }
+  renderRecipeGrid('recipeGridAll', recipes);
+}
+
+// ============================================================
+// 9b. 用户自创食谱
+// ============================================================
+// 封面表情选择列表（食材/餐具类）
+const FOOD_EMOJIS = ['🥕','🎃','🥦','🥔','🍎','🥑','🥬','🍅','🫘','🐟','🥚','🥩','🥣','🍠','🥞','🍜','🥟','🧀','🍚','🍝','🦐','🍐','🌽','🐔','🍌','🥒','🍗','🥧','🍲','🥗','🍳','🥮','🫓','🧁','🍪','🥜','🌰','🫐','🍓','🍑','🍊','🍋','🍈','🍇','🫒'];
+
+function renderEmojiPicker(selected) {
+  const container = document.getElementById('emojiPicker');
+  if (!container) return;
+  container.innerHTML = FOOD_EMOJIS.map(e =>
+    `<span data-emoji="${e}" style="
+      display:inline-flex;align-items:center;justify-content:center;
+      width:40px;height:40px;border-radius:8px;
+      font-size:1.3rem;cursor:pointer;
+      background:${e === selected ? 'var(--coral)' : 'var(--white)'};
+      border:2px solid ${e === selected ? 'var(--coral-dark)' : 'transparent'};
+      transition:all 0.15s;
+      -webkit-tap-highlight-color:transparent;
+    ">${e}</span>`
+  ).join('');
+  // 绑定点击事件
+  container.querySelectorAll('[data-emoji]').forEach(el => {
+    el.addEventListener('click', function() {
+      const emoji = this.dataset.emoji;
+      document.getElementById('arEmoji').value = emoji;
+      renderEmojiPicker(emoji);
+    });
+  });
+}
+
+function resetAddRecipeForm() {
+  document.getElementById('arName').value = '';
+  document.getElementById('arEmoji').value = '🥕';
+  renderEmojiPicker('🥕');
+  document.getElementById('arAgeMin').value = 6;
+  document.getElementById('arAgeMax').value = 99;
+  document.getElementById('arTexture').value = 'smooth';
+  document.getElementById('arCalories').value = 50;
+  document.getElementById('arIron').value = 0.5;
+  document.getElementById('arCalcium').value = 10;
+  document.getElementById('arProtein').value = 2;
+  document.getElementById('arCookTime').value = 20;
+  document.getElementById('arStorage').value = '冷藏2天';
+  // 重置食材列表为一行空
+  document.getElementById('arIngredientsList').innerHTML =
+    '<div class="ar-ing-row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">' +
+      '<input type="text" class="form-input ar-ing-name" placeholder="食材名" style="flex:2;min-height:40px;padding:8px 10px;background:var(--cream);">' +
+      '<input type="number" class="form-input ar-ing-weight" placeholder="g" style="width:60px;min-height:40px;padding:8px 6px;background:var(--cream);">' +
+      '<label style="font-size:0.75rem;white-space:nowrap;display:flex;align-items:center;gap:2px;">' +
+        '<input type="checkbox" class="ar-ing-allergen"> 过敏' +
+      '</label>' +
+      '<button type="button" class="ar-ing-del" style="background:none;border:none;font-size:1.2rem;cursor:pointer;min-width:40px;min-height:40px;color:var(--red);">✕</button>' +
+    '</div>';
+  // 重置步骤列表为一行空
+  document.getElementById('arStepsList').innerHTML =
+    '<div class="ar-step-row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">' +
+      '<span style="font-size:0.8rem;font-weight:600;color:var(--brown-light);min-width:20px;">1.</span>' +
+      '<input type="text" class="form-input ar-step-text" placeholder="输入步骤" style="flex:1;min-height:40px;padding:8px 10px;background:var(--cream);">' +
+      '<button type="button" class="ar-step-del" style="background:none;border:none;font-size:1.2rem;cursor:pointer;min-width:40px;min-height:40px;color:var(--red);">✕</button>' +
+    '</div>';
+}
+
+// 添加食材行
+function addIngredientRow() {
+  const list = document.getElementById('arIngredientsList');
+  const rows = list.querySelectorAll('.ar-ing-row');
+  const div = document.createElement('div');
+  div.className = 'ar-ing-row';
+  div.style.cssText = 'display:flex;gap:6px;align-items:center;margin-bottom:6px;';
+  div.innerHTML =
+    '<input type="text" class="form-input ar-ing-name" placeholder="食材名" style="flex:2;min-height:40px;padding:8px 10px;background:var(--cream);">' +
+    '<input type="number" class="form-input ar-ing-weight" placeholder="g" style="width:60px;min-height:40px;padding:8px 6px;background:var(--cream);">' +
+    '<label style="font-size:0.75rem;white-space:nowrap;display:flex;align-items:center;gap:2px;">' +
+      '<input type="checkbox" class="ar-ing-allergen"> 过敏' +
+    '</label>' +
+    '<button type="button" class="ar-ing-del" style="background:none;border:none;font-size:1.2rem;cursor:pointer;min-width:40px;min-height:40px;color:var(--red);">✕</button>';
+  list.appendChild(div);
+  // 聚焦新行的食材名
+  setTimeout(() => { const inp = div.querySelector('.ar-ing-name'); if (inp) inp.focus(); }, 100);
+}
+
+// 添加步骤行
+function addStepRow() {
+  const list = document.getElementById('arStepsList');
+  const rows = list.querySelectorAll('.ar-step-row');
+  const num = rows.length + 1;
+  const div = document.createElement('div');
+  div.className = 'ar-step-row';
+  div.style.cssText = 'display:flex;gap:6px;align-items:center;margin-bottom:6px;';
+  div.innerHTML =
+    '<span style="font-size:0.8rem;font-weight:600;color:var(--brown-light);min-width:20px;">' + num + '.</span>' +
+    '<input type="text" class="form-input ar-step-text" placeholder="输入步骤" style="flex:1;min-height:40px;padding:8px 10px;background:var(--cream);">' +
+    '<button type="button" class="ar-step-del" style="background:none;border:none;font-size:1.2rem;cursor:pointer;min-width:40px;min-height:40px;color:var(--red);">✕</button>';
+  list.appendChild(div);
+  setTimeout(() => { const inp = div.querySelector('.ar-step-text'); if (inp) inp.focus(); }, 100);
+}
+
+// 收集表单数据并保存食谱
+function handleAddRecipeSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('arName').value.trim();
+  if (!name) { showToast('请输入菜名'); return; }
+
+  const ingredients = [];
+  document.querySelectorAll('#arIngredientsList .ar-ing-row').forEach(row => {
+    const ingName = row.querySelector('.ar-ing-name').value.trim();
+    const weight = parseFloat(row.querySelector('.ar-ing-weight').value) || 0;
+    const isAllergen = row.querySelector('.ar-ing-allergen').checked;
+    if (ingName) ingredients.push({ name: ingName, weight_g: weight, is_allergen: isAllergen });
+  });
+  if (ingredients.length === 0) { showToast('请至少添加一种食材'); return; }
+
+  const steps = [];
+  document.querySelectorAll('#arStepsList .ar-step-row').forEach(row => {
+    const text = row.querySelector('.ar-step-text').value.trim();
+    if (text) steps.push(text);
+  });
+  if (steps.length === 0) { showToast('请至少添加一个步骤'); return; }
+
+  const recipe = {
+    id: 'u_' + genId(),
+    name: name,
+    cover_emoji: document.getElementById('arEmoji').value.trim() || '🍽️',
+    age_min: parseInt(document.getElementById('arAgeMin').value) || 6,
+    age_max: parseInt(document.getElementById('arAgeMax').value) || 99,
+    texture: document.getElementById('arTexture').value,
+    ingredients: ingredients,
+    steps: steps,
+    nutrition: {
+      calories: parseFloat(document.getElementById('arCalories').value) || 0,
+      iron_mg: parseFloat(document.getElementById('arIron').value) || 0,
+      calcium_mg: parseFloat(document.getElementById('arCalcium').value) || 0,
+      protein_g: parseFloat(document.getElementById('arProtein').value) || 0
+    },
+    cooking_time: parseInt(document.getElementById('arCookTime').value) || 20,
+    storage: document.getElementById('arStorage').value.trim() || '冷藏2天',
+    is_popular: false
+  };
+
+  appData.recipes.push(recipe);
+  saveData();
+  closeModal('addRecipeModal');
+  renderAllRecipes();
+  renderHomeRecipes();
+  showToast('✅ 已添加食谱「' + recipe.name + '」');
+}
+
+// ============================================================
+// 10. 多维度筛选
+// ============================================================
+let activeFilters = { texture: ['smooth','mashed','chunky','finger'], maxTime: 60, sort: 'default' };
+
+function getFilteredRecipes() {
+  const baby = getActiveBaby();
+  const allergies = baby ? (baby.allergies || []) : [];
+  let recipes = appData.recipes;
+
+  // 1. 质地筛选
+  recipes = recipes.filter(r => activeFilters.texture.includes(r.texture));
+
+  // 2. 最大烹饪时长
+  recipes = recipes.filter(r => r.cooking_time <= activeFilters.maxTime);
+
+  // 3. 过敏原排除：自动隐藏包含过敏食材的食谱
+  recipes = recipes.filter(r => !recipeHasAllergen(r, allergies));
+
+  // 4. 排序
+  if (activeFilters.sort === 'iron') {
+    recipes.sort((a,b) => b.nutrition.iron_mg - a.nutrition.iron_mg);
+  } else if (activeFilters.sort === 'calcium') {
+    recipes.sort((a,b) => b.nutrition.calcium_mg - a.nutrition.calcium_mg);
+  }
+
+  return recipes;
+}
+
+function updateBlockedStats() {
+  const baby = getActiveBaby();
+  const allergies = baby ? (baby.allergies || []) : [];
+  const el = document.getElementById('blockedStats');
+  if (allergies.length === 0) {
+    el.classList.add('hidden');
+    return;
+  }
+  const blockedCount = appData.recipes.filter(r => recipeHasAllergen(r, allergies)).length;
+  if (blockedCount > 0) {
+    el.classList.remove('hidden');
+    el.textContent = `🛡️ 已为您自动屏蔽 ${blockedCount} 道含过敏原的食谱`;
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+function renderAllergenFilterChips() {
+  const container = document.getElementById('allergenFilterRow');
+  const baby = getActiveBaby();
+  const allergies = baby ? (baby.allergies || []) : [];
+  if (allergies.length === 0) {
+    container.innerHTML = '<span class="filter-label">🚫 过敏原排除</span><span style="font-size:0.8rem;color:var(--brown-lighter);">未设置过敏源</span>';
+    return;
+  }
+  container.innerHTML = '<span class="filter-label">🚫 过敏原排除</span>' +
+    allergies.map(a =>
+      `<button class="filter-chip allergen-exclude selected" data-filter="allergen" data-value="${a}">🚫 ${a}</button>`
+    ).join('');
+}
+
+// ============================================================
+// 11. 智能匹配（"手边有什么"）
+// ============================================================
+function doSmartMatch() {
+  const input = document.getElementById('smartInput').value.trim();
+  const resultsEl = document.getElementById('matchResults');
+  if (!input) { resultsEl.innerHTML = ''; return; }
+
+  // 解析用户输入的食材
+  const userIngredients = input.split(/[,，、\s]+/).filter(s => s.trim());
+  if (userIngredients.length === 0) {
+    resultsEl.innerHTML = '<div style="font-size:0.85rem;color:var(--brown-lighter);">请输入食材</div>';
+    return;
+  }
+
+  const baby = getActiveBaby();
+  const allergies = baby ? (baby.allergies || []) : [];
+  let candidates = appData.recipes.filter(r => !recipeHasAllergen(r, allergies));
+
+  // 计算每个食谱的匹配度
+  const scored = candidates.map(recipe => {
+    const recipeIngNames = recipe.ingredients.map(i => i.name);
+    // 用户输入是否匹配食材名（支持部分匹配）
+    const matched = userIngredients.filter(ui =>
+      recipeIngNames.some(ri => ri.includes(ui) || ui.includes(ri))
+    );
+    const score = recipeIngNames.length > 0 ? matched.length / recipeIngNames.length : 0;
+    const missing = recipeIngNames.filter(ri =>
+      !userIngredients.some(ui => ri.includes(ui) || ui.includes(ri))
+    );
+    return { recipe, matched, score, missing };
+  });
+
+  // 按匹配度降序，取前10
+  scored.sort((a,b) => b.score - a.score);
+  const top = scored.slice(0, 10);
+
+  if (top.length === 0 || top[0].score === 0) {
+    resultsEl.innerHTML = '<div style="font-size:0.85rem;color:var(--brown-lighter);">未找到匹配的食谱</div>';
+    return;
+  }
+
+  resultsEl.innerHTML = '<div style="font-size:0.85rem;font-weight:600;margin-bottom:8px;">匹配结果</div>' +
+    top.map(item => {
+      const pct = Math.round(item.score * 100);
+      const matchedStr = item.matched.length > 0 ? `✅ ${item.matched.join('、')}` : '';
+      const missingStr = item.missing.length > 0 ?
+        ` <span class="match-missing">差一味: ${item.missing.join('、')}</span>` : '';
+      return `<div class="match-result-item" style="cursor:pointer;" onclick="showRecipeDetail('${item.recipe.id}')">
+        <span>${item.recipe.cover_emoji} ${item.recipe.name} ${matchedStr}${missingStr}</span>
+        <span class="match-score">${pct}%</span>
+      </div>`;
+    }).join('');
+}
+
+// ============================================================
+// 12. 食谱详情
+// ============================================================
+let currentDetailRecipeId = null;
+
+window.showRecipeDetail = function(recipeId) {
+  currentDetailRecipeId = recipeId;
+  const recipe = appData.recipes.find(r => r.id === recipeId);
+  if (!recipe) return;
+
+  const baby = getActiveBaby();
+  const allergies = baby ? (baby.allergies || []) : [];
+  const safeRecipe = checkForbiddenWords(recipe);
+
+  document.getElementById('detailEmoji').textContent = recipe.cover_emoji;
+  document.getElementById('detailName').textContent = recipe.name;
+
+  // 标签
+  const tags = [
+    `<span class="card-tag highlight">👶 ${recipe.age_min}M${recipe.age_max<99?'-'+recipe.age_max+'M':'+'}</span>`,
+    `<span class="card-tag">⏱️ ${recipe.cooking_time}分钟</span>`,
+    `<span class="card-tag">${TEXTURE_LABELS[recipe.texture]||recipe.texture}</span>`
+  ];
+  document.getElementById('detailTags').innerHTML = tags.join('');
+
+  // 营养
+  const n = recipe.nutrition;
+  document.getElementById('detailNutrition').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:0.75rem;">
+      <div style="background:var(--cream);border-radius:8px;padding:8px;">
+        <div style="font-weight:700;font-size:0.9rem;">${n.calories}</div>
+        <div style="color:var(--brown-lighter);">千卡</div>
+      </div>
+      <div style="background:var(--cream);border-radius:8px;padding:8px;">
+        <div style="font-weight:700;font-size:0.9rem;">${n.iron_mg}</div>
+        <div style="color:var(--brown-lighter);">铁mg</div>
+      </div>
+      <div style="background:var(--cream);border-radius:8px;padding:8px;">
+        <div style="font-weight:700;font-size:0.9rem;">${n.calcium_mg}</div>
+        <div style="color:var(--brown-lighter);">钙mg</div>
+      </div>
+      <div style="background:var(--cream);border-radius:8px;padding:8px;">
+        <div style="font-weight:700;font-size:0.9rem;">${n.protein_g}</div>
+        <div style="color:var(--brown-lighter);">蛋白g</div>
+      </div>
+    </div>
+  `;
+
+  // 食材
+  document.getElementById('detailIngredients').innerHTML = safeRecipe.ingredients.map(ing => {
+    const cat = getAllergenCategory(ing.name);
+    let warn = '';
+    // 牛奶过敏替换
+    if (cat === '牛奶' && allergies.includes('牛奶')) {
+      warn = '<span class="allergen-warn">⚠️过敏替代建议：可用等量配方奶/椰奶替换</span>';
+    } else if (ing.is_allergen && cat && allergies.includes(cat)) {
+      warn = '<span class="allergen-warn">⚠️含过敏原</span>';
+    }
+    return `<div class="detail-ingredient">
+      <span>${ing.name} <span style="color:var(--brown-lighter);font-size:0.75rem;">${ing.weight_g}g</span></span>
+      ${warn}
+    </div>`;
+  }).join('');
+
+  // 步骤
+  document.getElementById('detailSteps').innerHTML = safeRecipe.steps.map((s, i) =>
+    `<div class="detail-step"><span class="step-num">${i+1}</span><span>${s}</span></div>`
+  ).join('');
+
+  // 保存建议
+  document.getElementById('detailStorage').textContent = `📦 保存建议: ${recipe.storage}`;
+
+  openModal('recipeDetailModal');
+};
+
+// ============================================================
+// 13. 喂食日志
+// ============================================================
+function renderLogs() {
+  const container = document.getElementById('logList');
+  const logs = appData.feedingLogs;
+
+  if (!logs || logs.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📝</div><div class="empty-text">暂无喂食记录</div></div>';
+    return;
+  }
+
+  // 按日期分组（最近在前）
+  const sorted = [...logs].sort((a,b) => b.date.localeCompare(a.date));
+  const dateGroups = {};
+  for (const log of sorted) {
+    if (!dateGroups[log.date]) dateGroups[log.date] = [];
+    dateGroups[log.date].push(log);
+  }
+
+  function getBabyInfo(babyId) {
+    const b = appData.babies.find(x => x.id === babyId);
+    return b ? { name: b.name, avatar: b.avatar || '👶' } : { name: '未知宝宝', avatar: '👤' };
+  }
+
+  const mealOrder = ['早餐','午餐','晚餐','加餐'];
+
+  container.innerHTML = Object.entries(dateGroups).map(([date, dayLogs]) => {
+    // 按宝宝分组
+    const babyGroups = {};
+    for (const log of dayLogs) {
+      if (!babyGroups[log.baby_id]) babyGroups[log.baby_id] = [];
+      babyGroups[log.baby_id].push(log);
+    }
+
+    return `<div class="log-date-group">
+      <div class="log-date-header">📅 ${date}</div>
+      ${Object.entries(babyGroups).map(([babyId, babyLogs]) => {
+        const babyInfo = getBabyInfo(babyId);
+        // 按餐次排序
+        babyLogs.sort((a,b) => mealOrder.indexOf(a.meal_time) - mealOrder.indexOf(b.meal_time));
+        return `<div style="background:var(--white);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow);">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+            <span style="font-size:1.2rem;">${babyInfo.avatar}</span>
+            <span>${babyInfo.name}</span>
+          </div>
+          ${babyLogs.map(log => {
+            const recipe = appData.recipes.find(r => r.id === log.recipe_id);
+            return `<div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--cream-dark);">
+              <span style="font-size:0.75rem;color:var(--brown-light);min-width:3em;font-weight:500;">${log.meal_time}</span>
+              <span style="font-size:1.2rem;">${recipe ? recipe.cover_emoji : '🍽️'}</span>
+              <span style="flex:1;font-size:0.85rem;font-weight:500;">${recipe ? recipe.name : '未知食谱'}</span>
+              <span style="font-size:0.85rem;">${log.consumption === 'all' ? '😋' : log.consumption === 'half' ? '🙂' : log.consumption === 'little' ? '😐' : '😫'}</span>
+              <span style="font-size:0.85rem;">${REACTION_EMOJI[log.reaction] || '😊'}</span>
+              ${log.new_food_introduced ? `<span class="log-new-food">🆕 ${log.new_food_introduced}</span>` : ''}
+            </div>`;
+          }).join('')}
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// 14. 营养日报仪表盘
+// ============================================================
+function renderNutrition() {
+  const container = document.getElementById('nutritionContent');
+  const baby = getActiveBaby();
+  if (!baby) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">请先设置宝宝档案</div></div>';
+    return;
+  }
+
+  const ageDetail = getAgeDetail(baby.birthday);
+  const target = ageDetail ? getNutritionTarget(ageDetail.totalMonths) : NUTRITION_TARGETS[0];
+
+  // 获取今日日志
+  const today = getToday();
+  const todayLogs = appData.feedingLogs.filter(l =>
+    l.baby_id === baby.id && l.date === today
+  );
+
+  if (todayLogs.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">今天还没有喂食记录哦</div></div>';
+    return;
+  }
+
+  // 计算今日总量
+  let totalCalories = 0, totalIron = 0, totalCalcium = 0, totalProtein = 0;
+  for (const log of todayLogs) {
+    const recipe = appData.recipes.find(r => r.id === log.recipe_id);
+    if (recipe) {
+      const ratio = CONSUMPTION_RATIO[log.consumption] || 0;
+      totalCalories += recipe.nutrition.calories * ratio;
+      totalIron += recipe.nutrition.iron_mg * ratio;
+      totalCalcium += recipe.nutrition.calcium_mg * ratio;
+      totalProtein += recipe.nutrition.protein_g * ratio;
+    }
+  }
+
+  const ironPct = Math.min(100, Math.round((totalIron / target.iron_mg) * 100));
+  const calPct = Math.min(100, Math.round((totalCalories / target.calories) * 100));
+
+  const ironStatus = ironPct >= 100 ? 'good' : ironPct >= 50 ? 'warn' : 'bad';
+  const ironText = ironPct >= 100 ? '达标 ✅' : ironPct >= 50 ? '还需加油' : '不足 ⚠️';
+
+  container.innerHTML = `
+    <div class="nutrition-grid">
+      <div class="nutrition-item">
+        <div class="gauge" style="--pct:${calPct}%;">
+          <div class="gauge-inner">${calPct}%</div>
+        </div>
+        <div class="nutri-label">🔥 能量</div>
+        <div class="nutri-value">${Math.round(totalCalories)}</div>
+        <div class="nutri-target">目标 ${target.calories} kcal</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="gauge" style="--pct:${ironPct}%;">
+          <div class="gauge-inner">${ironPct}%</div>
+        </div>
+        <div class="nutri-label">💪 铁</div>
+        <div class="nutri-value">${totalIron.toFixed(1)}</div>
+        <div class="nutri-target">目标 ${target.iron_mg} mg</div>
+        <div class="nutri-status ${ironStatus}">${ironText}</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutri-label">🦴 钙</div>
+        <div class="nutri-value">${Math.round(totalCalcium)}</div>
+        <div class="nutri-target">目标 ${target.calcium_mg} mg</div>
+      </div>
+      <div class="nutrition-item">
+        <div class="nutri-label">🥩 蛋白质</div>
+        <div class="nutri-value">${totalProtein.toFixed(1)}</div>
+        <div class="nutri-target">目标 ${target.protein_g} g</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:0.75rem;color:var(--brown-lighter);text-align:center;">
+      今日已记录 ${todayLogs.length} 餐 · 参照《中国居民膳食营养素参考摄入量》
+    </div>
+  `;
+}
+
+// ============================================================
+// 15. 光盘排行榜
+// ============================================================
+function renderRanking() {
+  const container = document.getElementById('rankingList');
+  const baby = getActiveBaby();
+  if (!baby) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">请先设置宝宝档案</div></div>';
+    return;
+  }
+
+  const logs = appData.feedingLogs.filter(l =>
+    l.baby_id === baby.id && l.consumption === 'all'
+  );
+
+  // 统计每个食谱的光盘次数
+  const counts = {};
+  for (const log of logs) {
+    counts[log.recipe_id] = (counts[log.recipe_id] || 0) + 1;
+  }
+
+  const sorted = Object.entries(counts)
+    .map(([recipeId, count]) => ({ recipeId, count }))
+    .sort((a,b) => b.count - a.count)
+    .slice(0, 5);
+
+  if (sorted.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-text">还没有记录，快喂宝宝吃饭吧！</div></div>';
+    return;
+  }
+
+  const rankEmojis = ['🥇','🥈','🥉','4️⃣','5️⃣'];
+  const rankClasses = ['gold','silver','bronze','',''];
+
+  container.innerHTML = sorted.map((item, i) => {
+    const recipe = appData.recipes.find(r => r.id === item.recipeId);
+    return `<div class="rank-item">
+      <span class="rank-num ${rankClasses[i] || ''}">${rankEmojis[i] || (i+1)}</span>
+      <span class="rank-emoji">${recipe ? recipe.cover_emoji : '🍽️'}</span>
+      <span class="rank-name">${recipe ? recipe.name : '未知'}</span>
+      <span class="rank-count">${item.count}次光盘 🎉</span>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// 16. 表单交互
+// ============================================================
+function initRadioGroup(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.addEventListener('click', function(e) {
+    const btn = e.target.closest('.form-radio-btn');
+    if (!btn) return;
+    // 如果是多选组（过敏源），允许toggle
+    if (containerId === 'allergiesGroup') {
+      btn.classList.toggle('selected');
+      return;
+    }
+    // 单选：取消同组其他选中，选中当前
+    container.querySelectorAll('.form-radio-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+}
+
+function initFilterChips() {
+  document.querySelectorAll('.filter-chip[data-filter="texture"]').forEach(chip => {
+    chip.addEventListener('click', function() {
+      this.classList.toggle('selected');
+      const selected = [];
+      document.querySelectorAll('.filter-chip[data-filter="texture"].selected').forEach(c => {
+        selected.push(c.dataset.value);
+      });
+      activeFilters.texture = selected.length > 0 ? selected : ['smooth','mashed','chunky','finger'];
+      // 如果全不选，默认全选
+      if (activeFilters.texture.length === 0) {
+        activeFilters.texture = ['smooth','mashed','chunky','finger'];
+        document.querySelectorAll('.filter-chip[data-filter="texture"]').forEach(c => c.classList.add('selected'));
+      }
+      renderHomeRecipes();
+    });
+  });
+}
+
+// ============================================================
+// 17. 喂食记录保存
+// ============================================================
+function populateLogRecipeSelect(selectedId) {
+  const select = document.getElementById('logRecipeSelect');
+  const baby = getActiveBaby();
+  const allergies = baby ? (baby.allergies || []) : [];
+  let recipes = appData.recipes;
+  select.innerHTML = recipes.map(r => {
+    const disabled = recipeHasAllergen(r, allergies) ? ' disabled' : '';
+    return `<option value="${r.id}" ${r.id === selectedId ? 'selected' : ''} ${disabled}>${r.cover_emoji} ${r.name}${disabled ? ' (含过敏原)' : ''}</option>`;
+  }).join('');
+}
+
+function handleLogFormSubmit(e) {
+  e.preventDefault();
+  const baby = getActiveBaby();
+  if (!baby) { showToast('请先设置宝宝档案'); return; }
+
+  const recipeId = document.getElementById('logRecipeSelect').value;
+  const mealBtns = document.querySelectorAll('#logMealTime .form-radio-btn.selected');
+  const consumptionBtns = document.querySelectorAll('#logConsumption .form-radio-btn.selected');
+  const reactionBtns = document.querySelectorAll('#logReaction .form-radio-btn.selected');
+  const newFood = document.getElementById('logNewFood').value.trim();
+
+  if (!recipeId) { showToast('请选择食谱'); return; }
+  if (mealBtns.length === 0) { showToast('请选择餐次'); return; }
+  if (consumptionBtns.length === 0) { showToast('请选择进食量'); return; }
+  if (reactionBtns.length === 0) { showToast('请选择宝宝反应'); return; }
+
+  const log = {
+    id: genId(),
+    baby_id: baby.id,
+    recipe_id: recipeId,
+    date: getToday(),
+    meal_time: mealBtns[0].dataset.value,
+    consumption: consumptionBtns[0].dataset.value,
+    reaction: reactionBtns[0].dataset.value,
+    new_food_introduced: newFood || ''
+  };
+
+  appData.feedingLogs.push(log);
+  saveData();
+  closeModal('logModal');
+  const recipe = appData.recipes.find(r => r.id === recipeId);
+  const msg = recipe ? `已记录宝宝${log.consumption === 'all' ? '吃完' : log.consumption === 'half' ? '吃了' : log.consumption === 'little' ? '尝了' : '尝试'}${recipe.name}，${log.consumption === 'all' ? '真棒' : '继续加油'}！` : '已记录';
+  showToast(msg);
+  renderLogs();
+  renderNutrition();
+  renderRanking();
+  renderAlertBar();
+}
+
+// ============================================================
+// 18. 页面初始化
+// ============================================================
+function updateHeaderDate() {
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth()+1, d = now.getDate();
+  const weekdays = ['日','一','二','三','四','五','六'];
+  document.getElementById('headerDate').textContent = `${y}年${m}月${d}日 周${weekdays[now.getDay()]}`;
+}
+
+function init() {
+  updateHeaderDate();
+
+  // 如果没有baby但有内置食谱，使用默认
+  if (appData.babies.length === 0 && appData.recipes.length === 0) {
+    appData.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+    saveData();
+  }
+
+  // 渲染
+  renderBabyHeader();
+  renderProfileForm();
+  renderBabyList();
+  renderHomeRecipes();
+  renderAllergenFilterChips();
+  updateBlockedStats();
+  renderAlertBar();
+  renderRanking();
+  renderLogs();
+  renderNutrition();
+  renderSafetyRecords();
+
+  // ---- 事件绑定 ----
+
+  // Tab切换
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      switchTab(this.dataset.tab);
+    });
+  });
+
+  // 首页宝宝头部点击→切换到档案页（排除切换按钮）
+  document.getElementById('babyHeader').addEventListener('click', function(e) {
+    if (e.target.closest('.baby-switch-btn') || e.target.closest('.baby-allergies')) return;
+    switchTab('pageProfile');
+  });
+
+  // 宝宝切换按钮
+  document.getElementById('babyPrev').addEventListener('click', function(e) {
+    e.stopPropagation();
+    switchBaby(-1);
+  });
+  document.getElementById('babyNext').addEventListener('click', function(e) {
+    e.stopPropagation();
+    switchBaby(1);
+  });
+
+  // 添加新宝宝
+  document.getElementById('addNewBabyBtn').addEventListener('click', function() {
+    _addingNewBaby = true;
+    // 清空表单准备添加新宝宝
+    document.getElementById('profileName').value = '';
+    document.getElementById('profileBirthday').value = '';
+    document.querySelectorAll('#avatarSelector .avatar-option').forEach((b,i) => b.classList.toggle('selected', i===0));
+    document.querySelectorAll('#allergiesGroup .form-radio-btn').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('#feedingGroup .form-radio-btn').forEach((b,i) => b.classList.toggle('selected', i===0));
+    switchTab('pageProfile');
+    showToast('📝 填写新宝宝信息后点保存');
+  });
+
+  // 筛选 - 质地chip
+  initFilterChips();
+
+  // 筛选 - 时间滑条
+  document.getElementById('timeRange').addEventListener('input', function() {
+    activeFilters.maxTime = parseInt(this.value);
+    document.getElementById('timeRangeLabel').textContent = this.value + '分钟';
+    renderHomeRecipes();
+  });
+
+  // 筛选 - 排序
+  document.getElementById('sortSelect').addEventListener('change', function() {
+    activeFilters.sort = this.value;
+    renderHomeRecipes();
+  });
+
+  // 智能匹配
+  document.getElementById('smartMatchBtn').addEventListener('click', doSmartMatch);
+  document.getElementById('smartInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSmartMatch();
+  });
+
+  // 食谱库搜索
+  document.getElementById('recipeSearch').addEventListener('input', renderAllRecipes);
+
+  // 添加自创食谱
+  document.getElementById('addRecipeBtn').addEventListener('click', function() {
+    resetAddRecipeForm();
+    openModal('addRecipeModal');
+  });
+  document.getElementById('addRecipeModalClose').addEventListener('click', () => closeModal('addRecipeModal'));
+  document.getElementById('arCancelBtn').addEventListener('click', () => closeModal('addRecipeModal'));
+  document.getElementById('addRecipeForm').addEventListener('submit', handleAddRecipeSubmit);
+
+  // 添加食材/步骤行（事件委托）
+  document.getElementById('arAddIng').addEventListener('click', addIngredientRow);
+  document.getElementById('arAddStep').addEventListener('click', addStepRow);
+  // 删除食材行
+  document.getElementById('arIngredientsList').addEventListener('click', function(e) {
+    const btn = e.target.closest('.ar-ing-del');
+    if (!btn) return;
+    const row = btn.closest('.ar-ing-row');
+    if (row && document.querySelectorAll('#arIngredientsList .ar-ing-row').length > 1) {
+      row.remove();
+    } else {
+      showToast('至少保留一种食材');
+    }
+  });
+  // 删除步骤行
+  document.getElementById('arStepsList').addEventListener('click', function(e) {
+    const btn = e.target.closest('.ar-step-del');
+    if (!btn) return;
+    const row = btn.closest('.ar-step-row');
+    if (row && document.querySelectorAll('#arStepsList .ar-step-row').length > 1) {
+      row.remove();
+      // 重新编号
+      document.querySelectorAll('#arStepsList .ar-step-row').forEach((r, i) => {
+        r.querySelector('span').textContent = (i + 1) + '.';
+      });
+    } else {
+      showToast('至少保留一个步骤');
+    }
+  });
+
+  // 删除食谱
+  document.getElementById('detailDeleteBtn').addEventListener('click', function() {
+    if (!currentDetailRecipeId) return;
+    const recipe = appData.recipes.find(r => r.id === currentDetailRecipeId);
+    if (!recipe) return;
+    if (confirm(`确定要删除食谱「${recipe.name}」吗？\n此操作不可恢复！`)) {
+      appData.recipes = appData.recipes.filter(r => r.id !== currentDetailRecipeId);
+      // 同时删除关联的喂食记录
+      appData.feedingLogs = appData.feedingLogs.filter(l => l.recipe_id !== currentDetailRecipeId);
+      saveData();
+      closeModal('recipeDetailModal');
+      renderAllRecipes();
+      renderHomeRecipes();
+      renderLogs();
+      renderNutrition();
+      renderRanking();
+      showToast('已删除食谱「' + recipe.name + '」');
+    }
+  });
+
+  // 模态框关闭
+  document.getElementById('recipeDetailClose').addEventListener('click', () => closeModal('recipeDetailModal'));
+  document.getElementById('detailCloseBtn').addEventListener('click', () => closeModal('recipeDetailModal'));
+  document.getElementById('logModalClose').addEventListener('click', () => closeModal('logModal'));
+
+  // 点击遮罩层关闭
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) closeModal(this.id);
+    });
+  });
+
+  // 记录喂食
+  document.getElementById('detailLogBtn').addEventListener('click', function() {
+    closeModal('recipeDetailModal');
+    populateLogRecipeSelect(currentDetailRecipeId);
+    // 重置表单
+    document.querySelectorAll('#logMealTime .form-radio-btn').forEach((b,i) => b.classList.toggle('selected', i===0));
+    document.querySelectorAll('#logConsumption .form-radio-btn').forEach((b,i) => b.classList.toggle('selected', i===1));
+    document.querySelectorAll('#logReaction .form-radio-btn').forEach((b,i) => b.classList.toggle('selected', i===0));
+    document.getElementById('logNewFood').value = '';
+    openModal('logModal');
+  });
+
+  // 日志表单提交
+  document.getElementById('logForm').addEventListener('submit', handleLogFormSubmit);
+
+  // 表单radio组
+  initRadioGroup('logMealTime');
+  initRadioGroup('logConsumption');
+  initRadioGroup('logReaction');
+  initRadioGroup('allergiesGroup');  // 多选
+  initRadioGroup('feedingGroup');    // 单选
+
+  // 头像选择
+  document.querySelectorAll('#avatarSelector .avatar-option').forEach(el => {
+    el.addEventListener('click', function() {
+      document.querySelectorAll('#avatarSelector .avatar-option').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+  });
+
+  // 保存档案
+  document.getElementById('saveProfileBtn').addEventListener('click', function() {
+    const name = document.getElementById('profileName').value.trim();
+    const birthday = document.getElementById('profileBirthday').value;
+    if (!name) { showToast('请输入宝宝昵称'); return; }
+    if (!birthday) { showToast('请选择出生日期'); return; }
+
+    const avatar = document.querySelector('#avatarSelector .avatar-option.selected');
+    const allergies = [];
+    document.querySelectorAll('#allergiesGroup .form-radio-btn.selected').forEach(b => {
+      allergies.push(b.dataset.value);
+    });
+    const feedingPref = document.querySelector('#feedingGroup .form-radio-btn.selected');
+
+    if (_addingNewBaby) {
+      // 新增宝宝：强制生成新ID，追加到数组，设为当前
+      const babyData = {
+        id: genId(),
+        name,
+        avatar: avatar ? avatar.dataset.avatar : '👶',
+        birthday,
+        allergies,
+        feeding_preference: feedingPref ? feedingPref.dataset.value : '混合'
+      };
+      appData.babies.push(babyData);
+      appData.activeBabyId = babyData.id;
+      _addingNewBaby = false;
+    } else {
+      // 更新已有宝宝
+      const activeBaby = getActiveBaby();
+      const babyData = {
+        id: activeBaby ? activeBaby.id : genId(),
+        name,
+        avatar: avatar ? avatar.dataset.avatar : '👶',
+        birthday,
+        allergies,
+        feeding_preference: feedingPref ? feedingPref.dataset.value : '混合'
+      };
+      if (activeBaby) {
+        const idx = appData.babies.findIndex(b => b.id === activeBaby.id);
+        if (idx >= 0) appData.babies[idx] = babyData;
+      } else {
+        appData.babies.push(babyData);
+        appData.activeBabyId = babyData.id;
+      }
+    }
+    saveData();
+    renderBabyHeader();
+    renderAllergenFilterChips();
+    updateBlockedStats();
+    renderAlertBar();
+    renderHomeRecipes();
+    renderRanking();
+    renderLogs();
+    renderNutrition();
+    renderSafetyRecords();
+    renderBabyList();
+    showToast('✅ 已保存宝宝档案');
+  });
+
+  // 重置数据
+  document.getElementById('resetDataBtn').addEventListener('click', function() {
+    if (confirm('确定要重置所有数据吗？此操作不可恢复！')) {
+      if (confirm('再次确认：所有喂食记录、宝宝档案、排敏记录将被清除！')) {
+        appData = getDefaultData();
+        saveData();
+        renderBabyHeader();
+        renderProfileForm();
+        renderBabyList();
+        renderHomeRecipes();
+        renderAllergenFilterChips();
+        updateBlockedStats();
+        renderAlertBar();
+        renderRanking();
+        renderLogs();
+        renderNutrition();
+        renderSafetyRecords();
+        showToast('已重置所有数据');
+      }
+    }
+  });
+}
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', init);
+
+})();
+</script>
+</body>
+</html>
