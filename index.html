@@ -1239,6 +1239,12 @@
         <button class="filter-chip selected" data-filter="texture" data-value="finger">手指食物</button>
       </div>
       <div class="filter-row">
+        <span class="filter-label">🍽️ 餐类</span>
+        <button class="filter-chip selected" data-filter="meal" data-value="早餐">🌅 早餐</button>
+        <button class="filter-chip selected" data-filter="meal" data-value="午餐">☀️ 午餐</button>
+        <button class="filter-chip selected" data-filter="meal" data-value="晚餐">🌆 晚餐</button>
+      </div>
+      <div class="filter-row">
         <span class="filter-label">⏱️ 最大烹饪时长 <span class="range-value" id="timeRangeLabel">60分钟</span></span>
         <input type="range" class="range-slider" id="timeRange" min="5" max="60" value="60">
       </div>
@@ -1401,6 +1407,7 @@
         <div class="recipe-detail-emoji" id="detailEmoji">🥕</div>
         <div class="recipe-detail-name" id="detailName">胡萝卜泥</div>
         <div class="detail-tags" id="detailTags"></div>
+        <div id="detailMealEditor" style="text-align:center;margin-bottom:12px;"></div>
         <div id="detailNutrition"></div>
         <div class="detail-section-title">🥬 食材</div>
         <div id="detailIngredients"></div>
@@ -1497,6 +1504,15 @@
               <option value="chunky">小块状</option>
               <option value="finger">手指食物</option>
             </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">🍽️ 餐类（可多选）</label>
+          <div class="form-radio-group" id="arMealCategories">
+            <button type="button" class="form-radio-btn selected" data-value="早餐">🌅 早餐</button>
+            <button type="button" class="form-radio-btn selected" data-value="午餐">☀️ 午餐</button>
+            <button type="button" class="form-radio-btn selected" data-value="晚餐">🌆 晚餐</button>
           </div>
         </div>
 
@@ -1796,6 +1812,23 @@ const CONSUMPTION_EMOJI = { all:'😋', half:'🙂', little:'😐', refused:'�
 const REACTION_EMOJI = { normal:'😊', rash:'🔴', diarrhea:'💩', vomit:'🤮' };
 const CONSUMPTION_RATIO = { all:1, half:0.5, little:0.25, refused:0 };
 
+// 餐类标签映射
+const MEAL_LABELS = { '早餐':'🌅','午餐':'☀️','晚餐':'🌆' };
+
+// 内置食谱默认餐类分配
+const DEFAULT_MEAL_CATEGORIES = {
+  r1:['早餐'], r2:['早餐'], r3:['早餐','午餐'], r4:['早餐','午餐'],
+  r5:['早餐'], r6:['早餐'], r7:['午餐'], r8:['午餐'],
+  r9:['早餐'], r10:['午餐'], r11:['早餐','午餐'], r12:['午餐'],
+  r13:['午餐'], r14:['早餐','午餐'], r15:['早餐'], r16:['午餐','晚餐'],
+  r17:['午餐'], r18:['午餐'], r19:['午餐','晚餐'], r20:['午餐','晚餐'],
+  r21:['午餐'], r22:['早餐','午餐'], r23:['午餐'], r24:['午餐','晚餐'],
+  r25:['早餐'], r26:['早餐','晚餐'], r27:['早餐','午餐'], r28:['早餐'],
+  r29:['午餐'], r30:['午餐'], r31:['早餐'], r32:['早餐','午餐'],
+  r33:['早餐','午餐'], r34:['早餐'], r35:['午餐','晚餐'], r36:['午餐'],
+  r37:['早餐','午餐'], r38:['午餐','晚餐'], r39:['午餐','晚餐'], r40:['午餐']
+};
+
 // 中国居民膳食营养素参考摄入量（婴幼儿）
 const NUTRITION_TARGETS = [
   { maxMonths:12, calories:700, iron_mg:10, calcium_mg:250, protein_g:20 },
@@ -1889,7 +1922,10 @@ function getDefaultData() {
   return {
     babies: [],
     activeBabyId: null,
-    recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
+    recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)).map(r => {
+      r.meal_categories = DEFAULT_MEAL_CATEGORIES[r.id] || [];
+      return r;
+    }),
     feedingLogs: [],
     safetyRecords: []
   };
@@ -1907,8 +1943,11 @@ function loadData() {
       const data = JSON.parse(raw);
       // 始终用最新内置食谱（40道），保留用户自创食谱（id以u_开头）
       const userRecipes = (data.recipes || []).filter(r => r.id && r.id.startsWith('u_'));
-      data.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
-      for (const ur of userRecipes) data.recipes.push(ur);
+      data.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES)).map(r => {
+        r.meal_categories = DEFAULT_MEAL_CATEGORIES[r.id] || [];
+        return r;
+      });
+      for (const ur of userRecipes) { ur.meal_categories = ur.meal_categories || []; data.recipes.push(ur); }
       // 兼容旧版本：单baby → 多baby迁移
       if (data.baby && (!data.babies || data.babies.length === 0)) {
         data.babies = [data.baby];
@@ -2205,6 +2244,7 @@ function renderRecipeCard(recipe, isLocked) {
   const baby = getActiveBaby();
   const allergies = baby ? (baby.allergies || []) : [];
   const hasAllergen = recipeHasAllergen(recipe, allergies);
+  const mealTags = (recipe.meal_categories || []).map(c => MEAL_LABELS[c] ? `${MEAL_LABELS[c]} ${c}` : c).join(' · ');
 
   return `
     <div class="recipe-card ${isLocked ? 'locked' : ''}" data-recipe-id="${recipe.id}" onclick="${isLocked ? '' : `showRecipeDetail('${recipe.id}')`}">
@@ -2212,6 +2252,7 @@ function renderRecipeCard(recipe, isLocked) {
       <span class="card-emoji">${recipe.cover_emoji}</span>
       <div class="card-name">${recipe.name}</div>
       <div class="card-tags">
+        ${mealTags ? `<span class="card-tag">${mealTags}</span>` : ''}
         <span class="card-tag ${recipe.is_popular ? 'highlight' : ''}">👶 ${recipe.age_min}M${recipe.age_max < 99 ? '-'+recipe.age_max+'M' : '+'}</span>
         <span class="card-tag">⏱️ ${recipe.cooking_time}min</span>
       </div>
@@ -2299,6 +2340,8 @@ function resetAddRecipeForm() {
   document.getElementById('arProtein').value = 2;
   document.getElementById('arCookTime').value = 20;
   document.getElementById('arStorage').value = '冷藏2天';
+  // 重置餐类（默认全选）
+  document.querySelectorAll('#arMealCategories .form-radio-btn').forEach(b => b.classList.add('selected'));
   // 重置食材列表为一行空
   document.getElementById('arIngredientsList').innerHTML =
     '<div class="ar-ing-row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">' +
@@ -2375,6 +2418,10 @@ function handleAddRecipeSubmit(e) {
   });
   if (steps.length === 0) { showToast('请至少添加一个步骤'); return; }
 
+  const mealBtns = document.querySelectorAll('#arMealCategories .form-radio-btn.selected');
+  const meal_categories = [];
+  mealBtns.forEach(b => meal_categories.push(b.dataset.value));
+
   const recipe = {
     id: 'u_' + genId(),
     name: name,
@@ -2382,6 +2429,7 @@ function handleAddRecipeSubmit(e) {
     age_min: parseInt(document.getElementById('arAgeMin').value) || 6,
     age_max: parseInt(document.getElementById('arAgeMax').value) || 99,
     texture: document.getElementById('arTexture').value,
+    meal_categories: meal_categories,
     ingredients: ingredients,
     steps: steps,
     nutrition: {
@@ -2406,7 +2454,7 @@ function handleAddRecipeSubmit(e) {
 // ============================================================
 // 10. 多维度筛选
 // ============================================================
-let activeFilters = { texture: ['smooth','mashed','chunky','finger'], maxTime: 60, sort: 'default' };
+let activeFilters = { texture: ['smooth','mashed','chunky','finger'], meal: ['早餐','午餐','晚餐'], maxTime: 60, sort: 'default' };
 
 function getFilteredRecipes() {
   const baby = getActiveBaby();
@@ -2415,6 +2463,13 @@ function getFilteredRecipes() {
 
   // 1. 质地筛选
   recipes = recipes.filter(r => activeFilters.texture.includes(r.texture));
+
+  // 1b. 餐类筛选
+  recipes = recipes.filter(r => {
+    const cats = r.meal_categories || [];
+    if (cats.length === 0) return true; // 无分类的食谱始终显示
+    return cats.some(c => activeFilters.meal.includes(c));
+  });
 
   // 2. 最大烹饪时长
   recipes = recipes.filter(r => r.cooking_time <= activeFilters.maxTime);
@@ -2481,6 +2536,11 @@ function doSmartMatch() {
   const baby = getActiveBaby();
   const allergies = baby ? (baby.allergies || []) : [];
   let candidates = appData.recipes.filter(r => !recipeHasAllergen(r, allergies));
+  candidates = candidates.filter(r => {
+    const cats = r.meal_categories || [];
+    if (cats.length === 0) return true;
+    return cats.some(c => activeFilters.meal.includes(c));
+  });
 
   // 计算每个食谱的匹配度
   const scored = candidates.map(recipe => {
@@ -2536,12 +2596,44 @@ window.showRecipeDetail = function(recipeId) {
   document.getElementById('detailName').textContent = recipe.name;
 
   // 标签
+  const mealTags = (recipe.meal_categories || []).map(c => MEAL_LABELS[c] ? `${MEAL_LABELS[c]} ${c}` : c).join(' · ');
   const tags = [
     `<span class="card-tag highlight">👶 ${recipe.age_min}M${recipe.age_max<99?'-'+recipe.age_max+'M':'+'}</span>`,
     `<span class="card-tag">⏱️ ${recipe.cooking_time}分钟</span>`,
     `<span class="card-tag">${TEXTURE_LABELS[recipe.texture]||recipe.texture}</span>`
   ];
+  if (mealTags) tags.push(`<span class="card-tag">${mealTags}</span>`);
   document.getElementById('detailTags').innerHTML = tags.join('');
+
+  // 餐类编辑
+  const currMeals = recipe.meal_categories || [];
+  const editorEl = document.getElementById('detailMealEditor');
+  editorEl.innerHTML = ['早餐','午餐','晚餐'].map(m => {
+    const active = currMeals.includes(m);
+    return `<button class="detail-meal-btn" data-meal="${m}" style="
+      padding:6px 16px;border-radius:20px;border:2px solid ${active ? 'var(--coral-dark)' : 'var(--cream-dark)'};
+      background:${active ? 'var(--coral)' : 'var(--cream)'};color:${active ? 'white' : 'var(--brown)'};
+      font-size:0.8rem;font-weight:600;cursor:pointer;margin:0 4px;min-height:36px;
+      transition:all 0.2s;-webkit-tap-highlight-color:transparent;
+    ">${MEAL_LABELS[m]} ${m}</button>`;
+  }).join('') + '<span style="font-size:0.7rem;color:var(--brown-lighter);margin-left:6px;">点击切换</span>';
+
+  editorEl.querySelectorAll('.detail-meal-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const meal = this.dataset.meal;
+      const cats = recipe.meal_categories || [];
+      const idx = cats.indexOf(meal);
+      if (idx >= 0) cats.splice(idx, 1); else cats.push(meal);
+      recipe.meal_categories = cats;
+      // 保存到数据并刷新
+      const recipeIdx = appData.recipes.findIndex(r => r.id === recipe.id);
+      if (recipeIdx >= 0) { appData.recipes[recipeIdx] = recipe; saveData(); }
+      // 刷新当前视图
+      showRecipeDetail(recipe.id);
+      renderHomeRecipes();
+      renderAllRecipes();
+    });
+  });
 
   // 营养
   const n = recipe.nutrition;
@@ -2790,8 +2882,8 @@ function initRadioGroup(containerId) {
   container.addEventListener('click', function(e) {
     const btn = e.target.closest('.form-radio-btn');
     if (!btn) return;
-    // 如果是多选组（过敏源），允许toggle
-    if (containerId === 'allergiesGroup') {
+    // 如果是多选组（过敏源、餐类），允许toggle
+    if (containerId === 'allergiesGroup' || containerId === 'arMealCategories') {
       btn.classList.toggle('selected');
       return;
     }
@@ -2814,6 +2906,22 @@ function initFilterChips() {
       if (activeFilters.texture.length === 0) {
         activeFilters.texture = ['smooth','mashed','chunky','finger'];
         document.querySelectorAll('.filter-chip[data-filter="texture"]').forEach(c => c.classList.add('selected'));
+      }
+      renderHomeRecipes();
+    });
+  });
+  document.querySelectorAll('.filter-chip[data-filter="meal"]').forEach(chip => {
+    chip.addEventListener('click', function() {
+      this.classList.toggle('selected');
+      const selected = [];
+      document.querySelectorAll('.filter-chip[data-filter="meal"].selected').forEach(c => {
+        selected.push(c.dataset.value);
+      });
+      activeFilters.meal = selected.length > 0 ? selected : ['早餐','午餐','晚餐'];
+      // 如果全不选，默认全选
+      if (activeFilters.meal.length === 0) {
+        activeFilters.meal = ['早餐','午餐','晚餐'];
+        document.querySelectorAll('.filter-chip[data-filter="meal"]').forEach(c => c.classList.add('selected'));
       }
       renderHomeRecipes();
     });
@@ -2888,7 +2996,10 @@ function init() {
 
   // 如果没有baby但有内置食谱，使用默认
   if (appData.babies.length === 0 && appData.recipes.length === 0) {
-    appData.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+    appData.recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES)).map(r => {
+      r.meal_categories = DEFAULT_MEAL_CATEGORIES[r.id] || [];
+      return r;
+    });
     saveData();
   }
 
@@ -3058,8 +3169,9 @@ function init() {
   initRadioGroup('logMealTime');
   initRadioGroup('logConsumption');
   initRadioGroup('logReaction');
-  initRadioGroup('allergiesGroup');  // 多选
-  initRadioGroup('feedingGroup');    // 单选
+  initRadioGroup('allergiesGroup');    // 多选
+  initRadioGroup('arMealCategories');  // 多选
+  initRadioGroup('feedingGroup');      // 单选
 
   // 头像选择
   document.querySelectorAll('#avatarSelector .avatar-option').forEach(el => {
